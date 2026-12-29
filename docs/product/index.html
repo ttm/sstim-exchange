@@ -1,99 +1,313 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" id="top">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Can these pads start together? · SSTIM product example</title>
-<meta name="description" content="Check a fictional haptic pad against two controller guides. Reuse SSTIM identifiers, download source-linked data and test how an AI assistant handles missing evidence.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Can AI find and explain your sensory product? | SSTIM</title>
+<meta name="description" content="See how SSTIM helps buyers find sensory products, AI assistants use structured specifications and partners verify claims against a source. Try two browser demos.">
+<link rel="canonical" href="https://ttm.github.io/sstim-exchange/product/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Can AI find and explain your sensory product?">
+<meta property="og:description" content="Try a real product search, compare two manuals and test an AI assistant with and without a structured product record.">
+<meta property="og:url" content="https://ttm.github.io/sstim-exchange/product/">
+<meta property="og:image" content="https://ttm.github.io/sstim-exchange/product/preview.png">
+<meta property="og:image:alt" content="SSTIM product integration. Can AI find and explain your sensory product?">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2232%22%20viewBox%3D%220%200%2042%2032%22%20fill%3D%22none%22%20stroke%3D%22%235f5dfa%22%20stroke-width%3D%223.3%22%20stroke-linecap%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M2%2014v4m6-10v16m6-21v26m6-20v14m6-17v20m6-16v12m6-8v4%22%2F%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#f9faf7">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<noscript><style>.searchCard,.hero .actions,.compare,.panels,.kit,.detailHeading,#demo,nav a[href="#demo"]{display:none}</style></noscript>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#132e3a;--navy:#112c3d;--green:#006756;--mint:#79efd2;--muted:#4b606a;--line:#cbd9d9}
-body{margin:0;color:var(--ink);background:#f5f7f5;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.wrap{max-width:1160px;padding:0 32px;margin:auto}
-header{background:#0b1c2e;color:white}
-nav,.row,.actions,.selects,.option,.brand,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-nav,.row,footer{justify-content:space-between}
-nav{min-height:64px;padding:14px 0}
-a{color:var(--green);font-weight:620;text-underline-offset:3px}
-nav .actions{gap:16px}nav a{font-size:14px;color:#ebfaf8;text-decoration:none}
-nav a:hover{text-decoration:underline}
-.brand{font-size:14px;color:#ccdae0}
-.brand b{color:var(--mint);font-size:16px;letter-spacing:2px;border-right:1px solid #536a7b;padding-right:14px}
+:root{--ink:#131f35;--muted:#46566c;--indigo:#3933c8;--border:#d4d9e3;--paper:#fbfbf8;--mint:#9dffdc;--pale:#eeeffc;--dark:#121f37}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,blockquote,fieldset,legend{margin:0;padding:0}
-h1,h2,h3{line-height:1.13;letter-spacing:-.032em}
-h1{font-size:clamp(35px,4vw,53px);margin:7px 0 12px}
-h2{font-size:23px}
-h3{font-size:20px}
-.intro{padding:34px 0 24px}
-.intro p{font-size:18px;color:var(--muted);max-width:775px}
-.label,legend{font-size:12px;letter-spacing:1.25px;text-transform:uppercase;font-weight:720;color:var(--green)}
-.panels,.paths{display:grid;grid-template-columns:0.93fr 1.07fr;gap:18px}
-.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:25px;min-width:0}
-fieldset{border:none;min-width:0}
-.option{position:relative;cursor:pointer;flex-wrap:nowrap;gap:12px;background:#fafbfa;border:1px solid #cdd8dd;padding:12px;border-radius:11px;margin-top:10px;font-weight:585;line-height:1.35}
-.option:has(input:checked){background:#e8f7f1;border-color:#037563;box-shadow:inset 0 0 0 .5px #037563;color:#025647}
-input{accent-color:var(--green);width:18px;height:18px;margin:0;flex:none}
-button,select,.button{font:inherit;color:var(--ink);cursor:pointer;font-size:15px;line-height:1.35;background:white;border:1px solid #b7c8cc;padding:11px 14px;border-radius:9px;font-weight:600}
-select{appearance:auto;width:100%;margin-top:7px}
-.button{display:inline-block;text-decoration:none}
-.button:hover,button:hover,select:hover,.option:hover{border-color:var(--green)}
-.primary{background:#006756;border-color:#006756;color:white}
-.primary:hover{background:#034d43}
-:focus-visible,.option:has(:focus-visible){outline:3px solid #db8631;outline-offset:3px}
-.selects{display:grid;grid-template-columns:1fr 1.13fr;align-items:start;margin-top:21px}
-.selects label{font-size:14px;font-weight:620;min-width:0}
-.small{color:var(--muted);font-size:14px}
-.try{border-top:1px solid #e1e9e7;margin-top:21px;padding-top:13px;font-size:14px;color:var(--muted)}
-.dark{background:var(--navy);color:white;border-color:transparent;display:flex;flex-direction:column;gap:15px}
-.dark .label{color:#abd2df}
-.status{background:#a3f4dc;color:#0c4c45;font-weight:720;font-size:13px;padding:5px 12px;border-radius:40px}
-.status[data-state=unknown]{background:#e0e5f8;color:#233c67}
-.status[data-state=conditional]{background:#ffe0a2;color:#583900}
-.status[data-state=excluded]{background:#ffd3c6;color:#702d1c}
-.dark h2{font-size:clamp(27px,3vw,35px);margin:4px 0 9px;letter-spacing:-.035em;text-wrap:balance}
-.reason{color:#e0ebee;max-width:53ch}
-.evidence{margin-top:auto;border-radius:12px;background:#1e3c4d;padding:17px 18px}
-.evidence .label{font-size:11px;color:var(--mint)}
-blockquote{font-size:16px;line-height:1.45;margin-top:7px;color:#f5fbfb}
-.dark .small{color:#c4dbe3}
-.dark a{color:var(--mint)}
-#ref{overflow-wrap:anywhere}
-.kit{margin:18px 0;background:#fff}
-.kit p{margin:7px 0 0}
-.actions{gap:9px}
-details{border-top:1px solid #dae4e4;margin-top:18px;padding-top:16px}
-summary{font-weight:630;cursor:pointer}
-pre{color:#e4f6fb;background:#112c3d;padding:17px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;border-radius:10px;line-height:1.55}
+h1,h2,h3{letter-spacing:-.043em;font-weight:650;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(47px,5.15vw,72px);letter-spacing:-.05em;line-height:1.03;margin:19px 0 23px}
+em{font-family:Georgia,"Times New Roman",serif;color:var(--indigo);font-weight:400;letter-spacing:-.047em;font-size:1.02em}
+h2{font-size:clamp(34px,3.8vw,51px);letter-spacing:-.05em}
+h3{font-size:24px;letter-spacing:-.035em}
+a{color:var(--indigo);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;font-weight:600}
+a:hover{text-decoration-thickness:2px}
+:focus-visible,.option:has(:focus-visible),.filter:has(:focus-visible){outline:3px solid #df771b;outline-offset:4px}
+button,input,select{font:inherit;color:inherit;cursor:pointer}
+button,select{background:white;border:1px solid var(--border);border-radius:8px}
+[hidden]{display:none!important}
+.wrap{width:min(1192px,90%);margin:0 auto}
+.bar,.brand,nav,.row,.actions,.btn,.caption,.filter,.option,.explain,.overline,.examples h3 a{display:flex;align-items:center;gap:14px}
+.bar,.row,.caption,.examples h3 a{justify-content:space-between}
+.row,.actions{flex-wrap:wrap}
+.brand{font-size:23px;letter-spacing:.04em;font-weight:780;color:var(--ink);gap:9px}
+.brand svg{color:var(--indigo)}
+nav,.bar .btn,footer .actions{font-size:15px}
+nav{gap:34px}
+nav a,.bar .btn{color:var(--ink)}
+nav a,.btn,.brand,footer .actions a,.examples h3 a{text-decoration:none}
+nav a:hover,footer a:hover,.examples h3 a:hover{text-decoration:underline}
+header{border-bottom:1px solid #e0e3e7}
+.bar{min-height:84px}
+.btn{display:inline-flex;justify-content:center;line-height:1.22;font-size:16px;min-height:50px;border-radius:9px;font-weight:610;gap:16px;padding:12px 19px}
+.btn span{font-size:1.15em}
+.primary{background:var(--indigo);color:white;border:1px solid transparent}
+.primary:hover{background:#272098}
+.outline{border:1px solid #aeb8c9;color:var(--ink);background:transparent}
+.outline:hover{border-color:var(--indigo);color:var(--indigo)}
+.bar .btn{font-size:14px;min-height:42px;padding:8px 15px}
+.textlink{font-weight:600;font-size:16px}
+.hero,.proof,.panels,.pair,.paths,.benefits{display:grid;align-items:start}
+.hero{grid-template-columns:1.16fr 1fr;gap:6.5%;align-items:center;padding:clamp(54px,6.1vw,90px) 0}
+.hero>*{min-width:0}
+.label,.eyebrow,.overline,legend{font-size:12px;font-weight:690;text-transform:uppercase;letter-spacing:.119em;line-height:1.5;color:var(--indigo)}
+.lead,.intro{font-size:clamp(17px,1.4vw,20px);color:var(--muted);line-height:1.55;letter-spacing:-.009em;max-width:760px}
+.hero .actions{margin-top:30px;gap:24px}
+.small,.caption{font-size:14px;line-height:1.5;color:var(--muted)}
+.searchCard,.dark,.evidenceBand,footer{background:var(--dark);color:white}
+.searchCard{min-height:407px;padding:25px 30px 21px;border-radius:21px;overflow:hidden;background:linear-gradient(140deg,#171d39,#102535);box-shadow:0 12px 32px #26346a14}
+.searchCard a,.dark a,.evidenceBand a,footer a,footer .brand svg,.dark .label,.evidenceBand .eyebrow,.overline{color:var(--mint)}
+.searchCard .small,.caption,.caption a,.dark .small,footer .small{color:#c4cfe0}
+.overline{font-size:11px;gap:9px;letter-spacing:.12em}
+.overline i{display:block;width:7px;height:7px;border-radius:50%;background:var(--mint)}
+.waves{display:block;width:calc(100% + 60px);margin:4px -30px 5px;height:clamp(105px,10.6vw,148px)}
+.searchCard h2{font-size:clamp(23px,2.1vw,29px);line-height:1.16;letter-spacing:-.033em}
+.filter{margin:15px 0 20px;gap:11px;color:#d9e2f1;cursor:pointer;font-size:15px;width:fit-content}
+.filter input{position:absolute;width:1px;height:1px;opacity:0}
+.filter span{display:inline-flex;border:1px solid #8597b0;border-radius:20px;padding:3px;width:36px;background:#374760}
+.filter span:after{content:"";width:13px;height:13px;border-radius:50%;background:#fff}
+.filter input:checked+span{background:var(--mint);border-color:var(--mint);justify-content:flex-end}
+.filter input:checked+span:after{background:var(--ink)}
+#matches{border-top:1px solid #45506a}
+#matches a{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:white;text-decoration:none;padding:15px 0 16px;font-size:18px;border-bottom:1px solid #45506a}
+#matches a:hover strong{text-decoration:underline}
+#matches small{font-weight:400;font-size:14px;color:#c1d4e5;flex:1}
+#matches strong{margin-right:5px}
+#matches b{font-weight:400;font-size:20px;line-height:1;color:var(--mint)}
+.caption{margin-top:15px;font-size:13px;flex-wrap:wrap;gap:4px 10px}
+.band{padding:clamp(52px,6.1vw,86px) 0}
+.tint{background:#eff1f7}
+.band .eyebrow{margin-bottom:13px}
+.intro{margin:17px 0 30px}
+.benefits{grid-template-columns:repeat(3,1fr);gap:38px;margin-top:40px}
+.benefits article{border-top:1px solid #cacfdc;padding-top:23px}
+.icon{display:block;stroke:var(--indigo);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;width:33px;height:33px;margin-bottom:15px}
+.benefits p,.paths p,.pair p,.reason,.examples p,.kit p{margin-top:12px;font-size:16px;color:var(--muted);line-height:1.56}
+.compare,.card,.kit{padding:28px;border:1px solid var(--border);border-radius:16px;background:white;min-width:0}
+.compare label{font-size:18px;font-weight:620;margin-right:8px;letter-spacing:-.015em}
+select{font-size:16px;font-weight:580;padding:11px 15px;max-width:100%;border:1px solid #adb8c8}
+#query{background:#f4f3ff;color:var(--indigo);border-color:#bcb9f1}
+.pair,.panels,.paths{grid-template-columns:1fr 1fr;align-items:stretch;gap:18px}
+.pair{margin:22px 0}
+.pair article{padding:24px;background:#f2f4f7;border-radius:12px}
+.pair .mapped,.paid{background:#e5f7f0}
+.mapped .label,.paid .label{color:#006550}
+.pair h3{margin-top:9px}
+.explain{align-items:baseline;gap:18px;color:var(--muted);font-size:14px}
+.explain a{white-space:nowrap}
+.detailHeading{padding-top:62px}
+.dark{background:var(--dark);border-color:transparent;display:flex;flex-direction:column;gap:15px}
+.dark h3{font-size:clamp(26px,2.5vw,33px);line-height:1.15}
+.dark .reason{color:#dee7ef}
+fieldset{border:0;min-width:0}
+.option{font-size:16px;gap:12px;border:1px solid var(--border);border-radius:9px;padding:12px;margin-top:10px;cursor:pointer;font-weight:560}
+.option:hover{border-color:var(--indigo)}
+.option:has(input:checked){color:var(--indigo);background:#f3f2ff;border-color:#7065ee}
+.option input{width:18px;height:18px;margin:0;accent-color:var(--indigo);flex:none}
+.selects{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.selects label{font-size:14px;font-weight:600;min-width:0}
+.selects select{margin-top:6px;display:block;width:100%}
+.try{border-top:1px solid var(--border);padding-top:14px;font-size:14px;color:var(--muted)}
+.status{font-size:13px;background:var(--mint);color:#003a36;border-radius:20px;font-weight:650;padding:4px 12px}
+.status[data-state=unknown]{background:#e2e6ff;color:#293d74}
+.status[data-state=conditional]{background:#ffe5a7;color:#563700}
+.status[data-state=excluded]{background:#ffd4ca;color:#722b15}
+.evidence{background:#223552;border-radius:11px;padding:17px;margin-top:auto}
+.evidence .label{font-size:11px}
+blockquote{font-size:16px;margin-top:6px}
+.kit{margin-top:18px}
+.kit p{max-width:850px}
+.kit .actions{margin:18px 0;gap:12px}
+.kit .btn{font-size:15px;min-height:45px}
+details{border-top:1px solid var(--border);margin-top:16px;padding-top:16px}
+summary{font-size:16px;font-weight:620;cursor:pointer}
+pre{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--dark);color:white;font-size:13px;border-radius:9px;padding:18px}
 code{font-size:.92em;overflow-wrap:anywhere}
-.paths{grid-template-columns:1fr 1fr}
-.paths p{margin:10px 0 17px;color:var(--muted)}
-.paths h3{margin-top:8px}
-.paths .independent{background:#e8f5f0;border-color:#c3dfd5}
-footer{padding:22px 0 32px;gap:10px}
-#saved{color:var(--green);font-size:14px}
 #saved:empty{display:none}
-@media(max-width:850px){.panels{grid-template-columns:1fr}.wrap{padding:0 22px}.intro{padding-top:25px}}
-@media(max-width:620px){.wrap{padding:0 15px}.card{padding:18px}.paths{grid-template-columns:1fr}nav{gap:8px}nav .actions{gap:9px}nav a{font-size:13px}.brand{gap:8px}.brand b{padding-right:8px}.intro p{font-size:16px}.actions{gap:8px}.button,button{padding:10px 12px}.selects{gap:10px}select{font-size:16px;padding:9px 5px}.option{font-size:15px}.intro{padding:21px 0 19px}.panels,.paths{gap:12px}.kit{margin:12px 0}.dark{gap:12px}}
-@media(max-width:360px){.selects{grid-template-columns:1fr}}
+#saved{color:#006550;font-size:14px;overflow-wrap:anywhere}
+.proof{grid-template-columns:1fr 1.12fr;gap:10%}
+.proof p{color:#cbd6e6;font-size:16px}
+.proof>div:first-child p{margin:17px 0}
+.proof h3 a{text-decoration:none;color:inherit}
+.proof h3 a span{color:var(--mint)}
+.examples article+article{border-top:1px solid #3b506b;margin-top:23px;padding-top:23px}
+.examples p{margin-top:8px}
+.paths{margin-top:35px}
+.paths h3{margin:12px 0}
+.paths .card{display:flex;flex-direction:column;align-items:flex-start;padding:34px}
+.paths p{margin:0 0 22px}
+.paths .btn{margin-top:auto}
+.paths .small{margin-top:13px}
+.paid{border-color:#c3dfda}
+.neutrality{margin-top:20px}
+footer{padding:38px 0}
+footer .brand{color:white}
+footer .small{margin-top:22px}
+footer .actions{gap:12px 23px}
+section[id],#configuration{scroll-margin-top:24px}
+@media(max-width:1050px){
+  .hero{gap:4%;grid-template-columns:1.06fr 1fr}.hero .actions{gap:16px}.hero .textlink{font-size:15px}
+  .searchCard{padding:22px;min-height:0}.waves{width:calc(100% + 44px);margin:6px -22px 10px}
+  .benefits{gap:22px}.proof{gap:6%}.panels .card,.paths .card{padding:22px}
+  .paths h3,.benefits h3{font-size:22px}
+}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;gap:35px;padding:45px 0}.hero>div{max-width:655px}.hero h1{font-size:clamp(44px,7.8vw,66px);max-width:630px}
+  .searchCard{padding:24px 28px}.waves{margin:0 -28px 5px;width:calc(100% + 56px);height:127px}
+  .bar{min-height:72px}nav{gap:18px;font-size:14px}
+  .benefits,.proof,.panels,.paths{grid-template-columns:1fr;gap:25px}
+  .benefits article{display:grid;grid-template-columns:40px 1fr;gap:5px 15px}.benefits p{grid-column:2;margin:0}.icon{grid-row:span 2;margin-bottom:0}
+  .explain{display:block}.explain span{display:block;margin-top:6px}
+  .proof{gap:42px}
+}
+@media(max-width:690px){
+  .wrap{width:90%}nav{display:none}.bar{min-height:66px}.brand{font-size:20px;gap:6px}.brand svg{width:31px}
+  .bar .btn{font-size:13px;gap:7px;padding:9px 11px;min-height:39px}
+  .btn{padding:12px 15px;font-size:15px;min-height:45px}.hero{padding:39px 0;gap:30px}
+  .hero h1{font-size:clamp(36px,10.45vw,55px);margin:15px 0 18px}.hero .actions{margin-top:22px;gap:13px}.hero .btn{font-size:14px;gap:10px;padding:12px 13px}
+  .lead,.intro{font-size:16px}.intro{margin:13px 0 23px}.hero .textlink{font-size:14px}
+  .eyebrow,.label,.overline,legend{font-size:10px}.searchCard{padding:20px;border-radius:16px}
+  .waves{margin:3px -20px 8px;width:calc(100% + 40px);height:90px}
+  .searchCard .row{gap:8px}.searchCard .small,.caption{font-size:12px}
+  #matches small{flex:1 1 118px;font-size:12px}#matches a{font-size:16px;gap:4px}
+  .filter{margin:12px 0 15px}.band{padding:44px 0}h2{font-size:33px}
+  h3,.benefits h3,.paths h3{font-size:21px}.benefits{gap:20px;margin-top:25px}
+  .benefits article{grid-template-columns:27px 1fr;gap:6px 12px;padding-top:18px}.icon{width:26px;height:26px}
+  .compare,.kit,.panels .card,.paths .card{padding:19px}.compare label{display:block;margin-bottom:10px;font-size:16px}
+  .pair{grid-template-columns:1fr;gap:10px;margin:16px 0}.pair article{padding:17px}
+  .pair p,.benefits p,.kit p,.paths p,.reason{font-size:15px}
+  .detailHeading{padding-top:42px}.panels,.paths{gap:12px}.option{font-size:15px;gap:9px;padding:11px}
+  .selects{gap:10px}select{padding:10px 8px}#query{width:100%}
+  .dark .row{gap:6px}.dark .label{max-width:100%}.dark .status{font-size:12px}
+  .kit .btn{font-size:14px;padding:10px 12px}summary{font-size:15px}
+  .paths{margin-top:23px}.proof{gap:32px}footer{padding:30px 0}footer .actions{font-size:14px}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap"><nav aria-label="Exchange examples">
-<div class="brand"><b>SSTIM</b> Product example</div>
-<div class="actions"><a href="../">Target exchange</a> <a href="#services">Paid integration</a> <a href="https://github.com/ttm/sstim-exchange/tree/main/docs/product">Source files ↗</a></div>
-</nav></div></header>
-<main class="wrap">
-<div class="intro">
-<div class="label">Demo Pad One &nbsp; / &nbsp; Fictional haptic device</div>
-<h1>What can this pad do?</h1>
-<p>Pick a buyer’s question. Change the controller version and check the answer against the guide. The same record can inform a product search or an AI assistant.</p>
-</div>
-<noscript>Turn on JavaScript for the interactive comparison. The <a href="https://github.com/ttm/sstim-exchange/tree/main/docs/product">source files</a> include the guides and examples.</noscript>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="SSTIM product integration home"><svg width="40" height="32" viewBox="0 0 42 32" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" aria-hidden="true"><path d="M2 14v4m6-10v16m6-21v26m6-20v14m6-17v20m6-16v12m6-8v4"/></svg>SSTIM</a>
+    <nav aria-label="Main"><a href="#benefits">Benefits</a><a href="#demo">Interactive demo</a><a href="#evidence">Evidence</a></nav>
+    <a class="btn outline" href="#services">Integration options <span aria-hidden="true">↓</span></a>
+  </div>
+</header>
+<main>
+<section class="hero wrap" aria-labelledby="headline">
+  <div>
+    <div class="eyebrow">Sensory technology &nbsp; / &nbsp; Product integration</div>
+    <h1 id="headline">Can AI find and explain your <em>sensory product?</em></h1>
+    <p class="lead">SSTIM is an open vocabulary for sensory stimulation. Describe a haptic device or audio app once so buyers can find it, AI tools can read its specifications and partners can check your sources.</p>
+    <div class="actions"><a href="#demo" class="btn primary">Try the comparison <span aria-hidden="true">↓</span></a><a class="textlink" href="#services">Get integration help <span aria-hidden="true">↓</span></a></div>
+  </div>
+  <noscript><p>Enable JavaScript for the filters and comparisons, or browse the <a href="https://w3c-cg.github.io/sstim/ecosystem/directory/">public directory</a> and <a href="https://github.com/ttm/sstim-exchange/tree/main/docs/product">worked examples</a>.</p></noscript>
+  <section class="searchCard" aria-labelledby="searchTitle">
+    <div class="row"><span class="overline"><i></i> Published records</span><a class="small" href="https://w3c-cg.github.io/sstim/ecosystem/directory/">Open directory ↗</a></div>
+    <svg aria-hidden="true" class="waves" viewBox="0 -24 600 204" preserveAspectRatio="none" fill="none">
+<defs><linearGradient id="spectrum" x1="0%" y1="0%" x2="95%" y2="0%"><stop stop-color="#6e82ff"/><stop offset=".37" stop-color="#c1b6ff"/><stop offset=".72" stop-color="#63efce"/><stop offset="1" stop-color="#e3ffa3"/></linearGradient></defs>
+<g stroke="url(#spectrum)" stroke-width="1.25" opacity=".92">
+<path d="M-5 61 C79 65 94 164 186 78 S288 -62 383 72 S461 197 530 97 Q555 66 605 68"/>
+<path d="M-5 62 C79 67 94 160 186 77 S288 -54 383 73 S461 189 530 95 Q555 67 605 69"/>
+<path d="M-5 63 C79 69 94 156 186 76 S288 -47 383 73 S461 181 530 94 Q555 67 605 70"/>
+<path d="M-5 64 C79 71 94 151 186 75 S288 -39 383 74 S461 173 530 92 Q555 68 605 71"/>
+<path d="M-5 64 C79 73 94 147 186 74 S288 -32 383 75 S461 165 530 91 Q555 69 605 72"/>
+<path d="M-5 65 C79 75 94 143 186 73 S288 -24 383 75 S461 158 530 89 Q555 70 605 72"/>
+<path d="M-5 66 C79 77 94 139 186 72 S288 -17 383 76 S461 150 530 87 Q555 70 605 73"/>
+<path d="M-5 67 C79 79 94 135 186 71 S288 -9 383 76 S461 142 530 86 Q555 71 605 74"/>
+<path d="M-5 68 C79 81 94 130 186 70 S288 -1 383 77 S461 134 530 84 Q555 72 605 75"/>
+<path d="M-5 69 C79 84 94 126 186 69 S288 6 383 78 S461 126 530 83 Q555 73 605 76"/>
+<path d="M-5 69 C79 86 94 122 186 68 S288 14 383 78 S461 118 530 81 Q555 73 605 77"/>
+<path d="M-5 70 C79 88 94 118 186 67 S288 21 383 79 S461 110 530 79 Q555 74 605 78"/>
+<path d="M-5 71 C79 90 94 113 186 66 S288 29 383 80 S461 102 530 78 Q555 75 605 79"/>
+<path d="M-5 72 C79 92 94 109 186 65 S288 36 383 80 S461 95 530 76 Q555 75 605 79"/>
+<path d="M-5 73 C79 94 94 105 186 64 S288 44 383 81 S461 87 530 75 Q555 76 605 80"/>
+<path d="M-5 74 C79 96 94 101 186 63 S288 52 383 82 S461 79 530 73 Q555 77 605 81"/>
+<path d="M-5 75 C79 98 94 97 186 62 S288 59 383 82 S461 71 530 71 Q555 78 605 82"/>
+<path d="M-5 75 C79 100 94 92 186 62 S288 67 383 83 S461 63 530 70 Q555 78 605 83"/>
+<path d="M-5 76 C79 102 94 88 186 61 S288 74 383 83 S461 55 530 68 Q555 79 605 84"/>
+<path d="M-5 77 C79 104 94 84 186 60 S288 82 383 84 S461 47 530 66 Q555 80 605 85"/>
+<path d="M-5 78 C79 106 94 80 186 59 S288 90 383 85 S461 39 530 65 Q555 81 605 86"/>
+<path d="M-5 79 C79 108 94 76 186 58 S288 97 383 85 S461 32 530 63 Q555 81 605 86"/>
+<path d="M-5 80 C79 110 94 71 186 57 S288 105 383 86 S461 24 530 62 Q555 82 605 87"/>
+<path d="M-5 81 C79 112 94 67 186 56 S288 112 383 87 S461 16 530 60 Q555 83 605 88"/>
+<path d="M-5 81 C79 114 94 63 186 55 S288 120 383 87 S461 8 530 58 Q555 83 605 89"/>
+<path d="M-5 82 C79 117 94 59 186 54 S288 127 383 88 S461 0 530 57 Q555 84 605 90"/>
+<path d="M-5 83 C79 119 94 54 186 53 S288 135 383 89 S461 -8 530 55 Q555 85 605 91"/>
+<path d="M-5 84 C79 121 94 50 186 52 S288 143 383 89 S461 -16 530 54 Q555 86 605 92"/>
+<path d="M-5 85 C79 123 94 46 186 51 S288 150 383 90 S461 -24 530 52 Q555 86 605 93"/>
+<path d="M-5 86 C79 125 94 42 186 50 S288 158 383 90 S461 -31 530 50 Q555 87 605 93"/>
+<path d="M-5 86 C79 127 94 38 186 49 S288 165 383 91 S461 -39 530 49 Q555 88 605 94"/>
+<path d="M-5 87 C79 129 94 33 186 48 S288 173 383 92 S461 -47 530 47 Q555 89 605 95"/>
+<path d="M-5 88 C79 131 94 29 186 47 S288 180 383 92 S461 -55 530 46 Q555 89 605 96"/>
+<path d="M-5 89 C79 133 94 25 186 46 S288 188 383 93 S461 -63 530 44 Q555 90 605 97"/>
+</g></svg>
+    <h2 id="searchTitle">Which products run on the web?</h2>
+    <label class="filter"><input type="checkbox" id="mobile" checked><span aria-hidden="true"></span>Also require iOS or Android</label>
+    <div id="matches" aria-live="polite" aria-atomic="true">
+      <a href="https://w3c-cg.github.io/sstim/implementation/biosyncare/">BioSynCare ↗</a>
+    </div>
+    <div class="caption"><span id="tally"></span><a href="#evidence">How this works ↓</a></div>
+  </section>
+</section>
+<section class="tint band" id="benefits" aria-labelledby="why">
+  <div class="wrap">
+    <div class="eyebrow">Why use SSTIM?</div>
+    <h2 id="why">One description, many uses.</h2>
+    <p class="intro">A buyer searches for “mechanical vibration.” Your manual says “vibrate.” With SSTIM, you can give both phrases the same identifier so people and software can find the connection.</p>
+    <div class="benefits">
+      <article>
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="9"/><path d="m20 20 9 9M9 13h8m-4-4v8"/></svg>
+        <h3>Help buyers find you</h3>
+        <p>A published product record gives people a stable page to discover, cite and share. Search tools can filter it by documented details such as platform.</p>
+      </article>
+      <article>
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="12" width="8" height="8" rx="2"/><rect x="21" y="3" width="8" height="8" rx="2"/><rect x="21" y="21" width="8" height="8" rx="2"/><path d="M11 16h5V7h5M16 16v9h5"/></svg>
+        <h3>Connect to AI and software</h3>
+        <p>An assistant connected to SSTIM Reference can retrieve a product’s identity and links. Developers can reuse the same identifiers in their catalogs and apps.</p>
+      </article>
+      <article>
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M25 14V8l-5-5H5v26h12M18 3v7h7M10 15h7m-7 5h4"/><path d="m18 23 4 4 8-10"/></svg>
+        <h3>Earn technical trust</h3>
+        <p>Give partners the source behind a specification. A versioned integration can show which model a claim applies to, what it requires and where the evidence ends.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="demo" class="wrap band" aria-labelledby="compareTitle">
+  <div class="eyebrow">Interactive demo &nbsp; / &nbsp; Fictional product</div>
+  <h2 id="compareTitle">Can a buyer find the right model?</h2>
+  <p class="intro">A lab needs a pad that vibrates. Compare the search results below, then choose “light output” to see how a word search can suggest the wrong device.</p>
+  <div class="compare">
+    <label for="query">Search both controller guides for</label>
+    <select id="query">
+      <option value="mechanical vibration">mechanical vibration</option>
+      <option value="vibrate">vibrate</option>
+      <option value="light output">light output</option>
+    </select>
+    <div class="pair" aria-live="polite" aria-atomic="true">
+      <article><span class="label">Exact phrase in manuals</span><h3 id="wordsCount"></h3><p id="wordsExplain"></p></article>
+      <article class="mapped"><span class="label">Catalog with SSTIM identifiers</span><h3 id="conceptCount"></h3><p id="conceptExplain"></p></article>
+    </div>
+    <div class="explain"><a id="term" href="https://w3id.org/sstim/exposure#mediumMechanicalVibration">Mechanical vibration ↗</a>
+    <span>The example maps each search phrase to a shared term. The catalog records whether each guide confirms a feature or rules it out. Both searches run locally. Neither uses an AI model.</span></div>
+  </div>
+  <div class="detailHeading" id="configuration"><div class="eyebrow">From discovery to a buying decision</div>
+  <h2>Will it work in my setup?</h2>
+  <p class="intro">Two pads can each vibrate. Can a lab start them together? Switch between controllers 1.1 and 1.0 to see why a product name alone can’t settle the question.</p></div>
+
 <div class="panels">
 <section class="card" aria-label="Product configuration">
-<fieldset><legend>Buyer’s question</legend>
+<fieldset><legend>Demo Pad One · Buyer’s question</legend>
 <label class="option"><input type="radio" name="feature" value="sync" checked>Can two pads vibrate together?</label>
 <label class="option"><input type="radio" name="feature" value="vibration">Can I trigger a vibration?</label>
 <label class="option"><input type="radio" name="feature" value="light">Can the pad show a light cue?</label>
@@ -106,43 +320,111 @@ footer{padding:22px 0 32px;gap:10px}
 </section>
 <section class="card dark" aria-label="Evidence and answer" aria-live="polite" aria-atomic="true">
 <div class="row"><span class="label" id="revision"></span><span class="status" id="status"></span></div>
-<div><h2 id="answer"></h2><p class="reason" id="reason"></p></div>
+<div><h3 id="answer"></h3><p class="reason" id="reason"></p></div>
 <div class="evidence"><div class="label" id="guide"></div><blockquote id="quote"></blockquote></div>
 <div class="small" id="ref"></div>
 </section>
 </div>
-<section class="card kit">
-<div class="row"><div><h2>Try it in your own tools</h2>
-<p class="small">Use the same two manuals and a shared set of identifiers.</p></div>
-<div class="actions"><button id="share">Copy example link</button><button id="jsonld">JSON-LD ↓</button><button id="ttl">Turtle ↓</button><button id="prompt" class="primary">AI test prompt ↓</button></div></div>
-<p id="saved" role="status"></p>
-<details><summary>Test an AI assistant with and without the record</summary>
-<p>Download a text file with two prompts for the current question. Run each in a fresh conversation using the same model and settings. Check the version, conditions and source against the answer above. A justified “unknown” can be correct.</p>
-<p>The result on this page comes from local rules. No model runs here. A single comparison cannot establish a general accuracy improvement.</p>
-</details>
-<details><summary>Inspect the data and reproduce the lookup</summary>
-<p>The <a href="https://w3id.org/sstim/exposure#mediumMechanicalVibration">mechanical vibration</a> and <a href="https://w3id.org/sstim/exposure#mediumVisualLight">visual light</a> identifiers come from SSTIM 0.22.0. The sample catalog defines its own fields for documented features, exclusions and the cable requirement. Nothing here is an official SSTIM product record or a hardware test.</p>
-<p>Save <a href="pad.jsonld" download>pad.jsonld</a> next to <a href="https://github.com/ttm/sstim-exchange/blob/main/docs/product/lookup.py">lookup.py</a> and run this command with Python 3.10 or later.</p>
-<pre id="command"></pre>
-<pre id="source"></pre>
-</details>
+
+  <div class="kit">
+    <h3>Would your AI assistant get it right?</h3>
+    <p>Test the selected question with the manuals alone, then with the same manuals and a structured record. Compare the answers with the guide above. A good answer preserves the conditions and admits what the guide leaves open.</p>
+    <div class="actions"><button id="prompt" class="btn primary">Download both prompts ↓</button><button id="share" class="btn outline">Copy example link</button></div>
+    <p id="saved" role="status"></p>
+    <details><summary>How to compare the AI answers</summary>
+      <p>Run each prompt in a new conversation with the same model and settings. Check the version, cable requirement and cited source. The second prompt adds the whole catalog and field explanations, so a change cannot be attributed to SSTIM alone. This demo makes no claim about model accuracy.</p>
+    </details>
+    <details><summary>Download the data and reproduce the lookup</summary>
+      <p>SSTIM 0.22.0 supplies the terms for vibration and light. The example catalog adds its own fields for pairing, exclusions and requirements. These fictional specifications illustrate an integration. They sit outside SSTIM’s public identity records.</p>
+      <div class="actions"><button class="btn outline" id="jsonld">JSON-LD ↓</button><button class="btn outline" id="ttl">Turtle ↓</button><a href="https://github.com/ttm/sstim-exchange/tree/main/docs/product">Code and queries ↗</a></div>
+      <p>Save <code>pad.jsonld</code> next to <a href="https://github.com/ttm/sstim-exchange/blob/main/docs/product/lookup.py">lookup.py</a>. Run with Python 3.10 or later.</p>
+      <pre id="command"></pre><pre id="source"></pre>
+    </details>
+  </div>
 </section>
-<div class="paths">
-<section class="card">
-<div class="label">Open source</div>
-<h3>Build your own integration</h3>
-<p>Adapt the reader, check a manual and share a reproducible example. You can also support SSTIM’s open tools through Open Collective.</p>
-<div class="actions"><a href="https://github.com/ttm/sstim-exchange/tree/main/docs/product">Get the code ↗</a> · <a href="https://opencollective.com/sstim-open-sensory-stimulation">Support SSTIM ↗</a></div>
+<section class="evidenceBand band" id="evidence" aria-labelledby="evidenceTitle">
+  <div class="wrap proof">
+    <div><div class="eyebrow">Evidence &amp; limits</div>
+      <h2 id="evidenceTitle">See what’s in use today.</h2>
+      <p>The search above filters a snapshot of four implementation records returned by SSTIM Reference on 29 December 2026. All four are associated with SSTIM’s maintainer.</p>
+      <p>These records identify products. A public entry gives no guarantee of search ranking, AI recommendations, certification or independent testing.</p>
+      <a href="https://github.com/w3c-cg/sstim/blob/main/docs/ecosystem/IMPLEMENTATION_PUBLICATION.md#register">Check the review history ↗</a>
+    </div>
+    <div class="examples">
+      <article><h3><a href="https://w3c-cg.github.io/sstim/implementation/biosyncare/">Product discovery <span>↗</span></a></h3>
+        <p>Open BioSynCare’s profile to check the platforms used in the filter. The <a href="https://w3c-cg.github.io/sstim/ecosystem/directory/index.json">machine-readable directory</a> supplies those fields to connected tools.</p>
+        <p><strong>Try asking an assistant connected to SSTIM Reference</strong><br>“Find BioSynCare in the SSTIM directory. Which platforms does its record list? Link to the source.”</p></article>
+      <article><h3><a href="https://ttm.github.io/music/sstim.html">Software integration <span>↗</span></a></h3>
+        <p>The Python library <code>music</code> reads and writes SSTIM descriptions. Follow a sound from code to a reusable record and back.</p></article>
+      <article><h3><a href="https://w3c-cg.github.io/sstim/protocols/">Research and citation <span>↗</span></a></h3>
+        <p>Compare published stimulation protocols side by side. Trace the parameters to the papers and see which details the authors reported.</p></article>
+    </div>
+  </div>
 </section>
-<section class="card independent" id="services">
-<div class="label">Independent paid consulting</div>
-<h3>Check a question about your product</h3>
-<p>Give partners a searchable record for each model and check how accurately an AI assistant explains it. For a private quote, send a public product link, the version and one buyer question.</p>
-<a id="inquiry" href="mailto:renato@junto.space?subject=SSTIM%20integration%20inquiry&amp;body=Public%20product%20link%3A%20%0AVersion%3A%20%0ABuyer%20question%3A%20">Ask Renato about paid integration ↗</a><div class="small">renato@junto.space</div>
+<section class="band wrap" id="services" aria-labelledby="startTitle">
+  <div class="eyebrow">Get started</div>
+  <h2 id="startTitle">What would you like to do?</h2>
+  <div class="paths">
+    <article class="card">
+      <div class="label">Free participation</div>
+      <h3>Describe your work with SSTIM</h3>
+      <p>Use the shared terms, adapt an example or suggest a correction. For a public product record, start with the official product page and check the wording with the owner.</p>
+      <a class="btn outline" href="https://w3c-cg.github.io/sstim/ecosystem/integration/#process">See how to participate ↗</a>
+      <div class="small"><a href="https://github.com/ttm/sstim-exchange/issues/new?template=product.md">Report a demo result on GitHub ↗</a></div>
+    </article>
+    <article class="card paid">
+      <div class="label">Independent paid consulting</div>
+      <h3>Test a question buyers ask you</h3>
+      <p>Get a reusable product record, a private comparison of AI answers against your documentation and sample integration code. Start with one product link, its version and a real buyer question.</p>
+      <a class="btn primary" id="inquiry" href="mailto:renato@junto.space?subject=SSTIM%20integration%20inquiry&amp;body=Public%20product%20link%3A%20%0D%0AVersion%3A%20%0D%0ABuyer%20question%3A%20">Request a private quote ↗</a>
+      <div class="small">Renato Fabbri, PhD &nbsp;·&nbsp; renato@junto.space</div>
+    </article>
+  </div>
+  <p class="small neutrality">Consulting covers engineering and testing. Your files stay private unless you authorize release. Payment has no influence on public listings or reviews.</p>
 </section>
-</div>
-<footer class="small">Independent example by Renato Fabbri · Consulting is separate from SSTIM participation and does not buy listing or endorsement.<a href="https://w3id.org/sstim">SSTIM reference ↗</a></footer>
 </main>
+<footer><div class="wrap">
+  <div class="row"><a class="brand" href="#top"><svg width="40" height="32" viewBox="0 0 42 32" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" aria-hidden="true"><path d="M2 14v4m6-10v16m6-21v26m6-20v14m6-17v20m6-16v12m6-8v4"/></svg>SSTIM</a>
+  <div class="actions"><a href="https://w3c-cg.github.io/sstim/">Reference site ↗</a><a href="../">Target exchange</a><a href="https://github.com/ttm/sstim-exchange/tree/main/docs/product">Source files ↗</a><a href="https://opencollective.com/sstim-open-sensory-stimulation">Support SSTIM ↗</a></div></div>
+  <p class="small">An independent demonstration by Renato Fabbri, SSTIM’s maintainer. SSTIM is developed through a <a href="https://www.w3.org/groups/cg/sstim/">W3C Community Group</a>. W3C does not endorse products or consulting services featured here.</p>
+</div></footer>
+<script type="application/json" id="records">
+[
+  {
+    "name": "BioSynCare",
+    "platforms": [
+      "Android",
+      "iOS",
+      "iPadOS",
+      "Web"
+    ],
+    "profile": "https://w3c-cg.github.io/sstim/implementation/biosyncare/",
+    "iri": "https://w3id.org/sstim/implementation/biosyncare"
+  },
+  {
+    "name": "BSC Lab",
+    "platforms": [
+      "Web"
+    ],
+    "profile": "https://w3c-cg.github.io/sstim/implementation/bsclab/",
+    "iri": "https://w3id.org/sstim/implementation/bsclab"
+  },
+  {
+    "name": "music (Python library)",
+    "platforms": [],
+    "profile": "https://w3c-cg.github.io/sstim/implementation/ttm-music/",
+    "iri": "https://w3id.org/sstim/implementation/ttm-music"
+  },
+  {
+    "name": "Patch Studio",
+    "platforms": [
+      "Web"
+    ],
+    "profile": "https://w3c-cg.github.io/sstim/implementation/bsclab/component/patch-studio/",
+    "iri": "https://w3id.org/sstim/implementation/bsclab/component/patch-studio"
+  }
+]
+</script>
 <script type="application/json" id="catalog">
 {
   "@context": {
@@ -252,6 +534,59 @@ const lookup={
   vibration:'https://w3id.org/sstim/exposure#mediumMechanicalVibration',
   light:'https://w3id.org/sstim/exposure#mediumVisualLight'
 };
+// SSTIM Reference, 2026-12-29. A local projection of records withRecord=true.
+// Omitted platform fields stay unknown. No browser request leaves this page.
+const records=JSON.parse(byId('records').textContent);
+function filterPlatforms(){
+  const mobile=byId('mobile').checked;
+  const matches=records.filter(row=>row.platforms.includes('Web') &&
+    (!mobile || row.platforms.some(value=>value==='Android'||value==='iOS')));
+  const rows=matches.map(row=>{
+    const a=document.createElement('a');
+    a.href=row.profile;
+    const name=document.createElement('strong');
+    name.textContent=row.name;
+    const platforms=document.createElement('small');
+    platforms.textContent=row.platforms.join(' · ');
+    const arrow=document.createElement('b');
+    arrow.setAttribute('aria-hidden','true');
+    arrow.textContent='↗';
+    a.append(name,platforms,arrow);
+    return a;
+  });
+  byId('matches').replaceChildren(...rows);
+  byId('tally').textContent=matches.length+' of '+records.length+' records · 29 Dec 2026';
+}
+byId('mobile').addEventListener('change',filterPlatforms);
+filterPlatforms();
+
+// Controlled demo phrases. No general natural-language matching is implied.
+const mapping=new Map([
+  ['mechanical vibration',['vibration','Mechanical vibration']],
+  ['vibrate',['vibration','Mechanical vibration']],
+  ['light output',['light','Visual light']]
+]);
+function compare(){
+  const phrase=byId('query').value;
+  const [key,label]=mapping.get(phrase);
+  const items=graph.filter(n=>n.version);
+  const contains=items.filter(item=>graph.find(g=>g['@id']===item.source).text.toLowerCase().includes(phrase));
+  const documented=items.filter(item=>item.documented.includes(lookup[key]));
+  const excluded=items.filter(item=>item.excluded.includes(lookup[key]));
+  byId('wordsCount').textContent=contains.length+' of '+items.length+' manuals match';
+  byId('conceptCount').textContent=documented.length+' of '+items.length+' versions support it';
+  byId('wordsExplain').textContent=!contains.length?
+    'Both guides say “vibrate.” Neither uses the full phrase “mechanical vibration.”':
+    key==='light'?'Both guides contain “light output” in the sentence “The pad has no light output.”':
+    'The word “vibrate” appears in both guides, so exact search finds both versions this time.';
+  byId('conceptExplain').textContent=excluded.length?
+    'The guides explicitly rule out light output. A buyer looking for a light cue should exclude both versions.':
+    'Controllers '+documented.map(item=>item.version).join(' and ')+' both list the same vibration identifier. A partner can find them with either phrase.';
+  byId('term').href=lookup[key];
+  byId('term').textContent=label+' ↗';
+}
+byId('query').addEventListener('change',compare);
+compare();
 const tags={documented:'Documented',conditional:'Conditional',excluded:'Ruled out',unknown:'Unknown'};
 function resolveFeature(item,key,cable){
   const iri=lookup[key];
@@ -314,12 +649,12 @@ function download(name,data,type){
   URL.revokeObjectURL(url);
   byId('saved').textContent='Download requested for '+name;
 }
-for(const input of document.querySelectorAll('input,select')) input.addEventListener('change',update);
+for(const input of document.querySelectorAll('input[name=feature],#link,#version')) input.addEventListener('change',update);
 byId('jsonld').onclick=()=>download('pad.jsonld',graphText,'application/ld+json');
 byId('ttl').onclick=()=>download('pad.ttl',byId('turtle').textContent.trim()+'\n','text/turtle');
 byId('prompt').onclick=()=>download(fileKey+'.txt',promptText,'text/plain');
 byId('share').onclick=async()=>{
-  const permalink='https://ttm.github.io/sstim-exchange/product/?'+exampleQuery;
+  const permalink='https://ttm.github.io/sstim-exchange/product/?'+exampleQuery+'#configuration';
   try {
     await navigator.clipboard.writeText(permalink);
     byId('saved').textContent='Link copied for this question and setup.';
@@ -337,6 +672,7 @@ for(const radio of document.querySelectorAll('input[name=feature]')){
   if(radio.value===params.get('feature'))radio.checked=true;
 }
 update();
+if (!location.hash && params.has('feature') && params.has('version')) byId('configuration').scrollIntoView();
 </script>
 </body>
 </html>

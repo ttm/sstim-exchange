@@ -2,7 +2,7 @@
 
 **[Try the exchange in your browser](https://ttm.github.io/sstim-exchange/)** · No installation required. Change either starting angle, swap event order and download the XML, Turtle and expected results. The [single HTML file](docs/index.html) also works offline.
 
-**[Try the product example](https://ttm.github.io/sstim-exchange/product/)** · Can two haptic pads vibrate together? Check two fictional Demo Pad One manuals, change the controller or cable, and download the catalog and paired AI test prompts. [Run the Python lookup](docs/product/) without installing packages.
+**[Can AI find and explain your sensory product?](https://ttm.github.io/sstim-exchange/product/)** · Filter published records by platform. See why a search for “light output” finds two manuals even though both rule it out. Try a pair of AI prompts or [run the Python lookup](docs/product/) to check a buyer’s question against a specific version.
 
 [Watch the 35-second walkthrough](https://raw.githubusercontent.com/ttm/sstim-exchange/main/walkthrough.mp4) · [Run the notebook in Colab](https://colab.research.google.com/github/ttm/sstim-exchange/blob/main/exchange.ipynb) · [Download the examples](https://github.com/ttm/sstim-exchange/archive/refs/heads/main.zip)
 

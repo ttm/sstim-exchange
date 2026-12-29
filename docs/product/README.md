@@ -1,6 +1,24 @@
-# A buyer question with a checkable answer
+# Help buyers and AI tools find and verify a product
 
-[Open the interactive example](https://ttm.github.io/sstim-exchange/product/). Demo Pad One and its two short controller guides are fictional. All calculations run locally in [one HTML file](index.html). You can inspect each decision before putting the data in a catalog or giving it to an assistant.
+[Open the interactive example](https://ttm.github.io/sstim-exchange/product/). A product team can make its specifications easier to find, give connected assistants structured facts and let partners check a claim against the original source. Both examples run locally in [one HTML file](index.html).
+
+## Search a published directory
+
+The platform filter uses four records returned by SSTIM Reference on 29 December 2026. All four are related to the maintainer. The snapshot keeps the name, identifier, profile URL and declared platforms. Three records list Web. Only BioSynCare also lists iOS or Android. A missing platform field leaves support unknown.
+
+To reproduce the snapshot, use `sstim_search_directory` with `withRecord=true` or read the [published directory JSON](https://w3c-cg.github.io/sstim/ecosystem/directory/index.json). For items with a nonempty `record`, compare its `label`, `iri`, `profile` and `operatingSystems` with the embedded `records`. The directory can change. In an assistant connected to SSTIM Reference, ask “Which platforms does the BioSynCare record list? Link its source.” Compare the response to the [public profile](https://w3c-cg.github.io/sstim/implementation/biosyncare/).
+
+## Compare mentions and supported features
+
+[Try the comparison](https://ttm.github.io/sstim-exchange/product/#demo). Demo Pad One and its two short controller guides are fictional. The catalog explicitly maps three phrases to two SSTIM terms. An exact match counts a phrase anywhere in the guide. The catalog counts a version only when it documents the feature.
+
+| Search phrase | Manuals containing the phrase | Versions documenting support |
+|---|---:|---:|
+| mechanical vibration | 0 | 2 |
+| vibrate | 2 | 2 |
+| light output | 2 | 0 |
+
+Both guides say “The pad has no light output.” These counts illustrate a curated mapping and explicit exclusions. The comparison runs without an AI model and says nothing about search rankings or typical model performance.
 
 ## Try three versions
 
