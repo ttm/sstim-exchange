@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSTIM · Target exchange</title>
+<meta name="description" content="Convert starting angles to cycles and multiples of π. Export two labeled visual targets for offline analysis without displaying a stimulus.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122b41;--sub:#435b70;--rule:#d6e0e5;--green:#00675e;--mint:#68eacf;--orange:#ffc083;--navy:#10283e}
+body{margin:0;background:#f3f6f7;color:var(--ink);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#0b1c2e;color:white}header>div,main{max-width:1184px;margin:auto;padding:21px 36px}
+header>div,.row,.switches,.links,.results,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:15px;letter-spacing:2px;color:var(--mint);font-weight:770}
+.brand span{padding-left:12px;color:#c7dce5;letter-spacing:.3px;font-weight:510;margin-left:10px;border-left:1px solid #536a7b}
+.links{gap:22px;font-size:14px}
+.links a{color:white;text-decoration:none}
+a{color:var(--green);font-weight:600;text-underline-offset:3px}
+a:hover,.links a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,4.1vw,52px);line-height:1.12;letter-spacing:-.043em;font-weight:690;margin:20px 0 12px}
+h2{font-size:22px;letter-spacing:-.5px;line-height:1.2}
+.lead{font-size:18px;color:var(--sub);max-width:805px;margin-bottom:26px}
+.panels{display:grid;grid-template-columns:1fr 1.14fr;gap:20px}
+.panel{padding:25px;border:1px solid var(--rule);background:white;border-radius:17px}
+.panel.dark{background:var(--navy);color:white;border-color:transparent}
+.small{font-size:14px;color:var(--sub)}
+.dark .small{color:#c1d5e0}
+.label{font-size:12px;letter-spacing:1.35px;font-weight:730;text-transform:uppercase;color:var(--green);margin-bottom:5px}
+.dark .label{color:var(--mint)}
+.grid{display:grid;grid-template-columns:.94fr 1fr 1fr;gap:12px;align-items:center;margin-top:16px}
+.grid.head{margin-top:24px;color:var(--sub);font-size:13px;font-weight:590}
+input,button{font-family:inherit;font-size:inherit;color:inherit}
+input{width:100%;min-width:0;padding:13px 10px;background:#f8fafb;border:1px solid #b7c8d3;border-radius:8px;font-variant-numeric:tabular-nums}
+input:invalid{border-color:#b8352d}
+button{border:1px solid var(--rule);background:transparent;padding:10px 15px;border-radius:8px;cursor:pointer;font-size:15px;font-weight:630}
+button:hover{border-color:#678291}button:disabled{opacity:.5;cursor:default}
+.primary{border:1px solid var(--green);color:white;background:var(--green)}.primary:hover{background:#004e46}
+:focus-visible{outline:3px solid #d49725;outline-offset:3px}
+#reset{font-size:14px;padding:7px 12px}
+#flip{color:var(--mint);border-color:#4e7486;padding:8px 11px;font-size:14px}
+#flip:hover{background:#25475d}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.a{background:#008779}.b{background:#d67624}
+.grid strong{font-size:15px;white-space:nowrap}
+#guide{margin:18px 0 14px;padding-top:15px;border-top:1px solid var(--rule)}
+#hint{font-size:14px;border-radius:8px;background:#e6f4f0;color:#12534c;padding:12px 14px}
+#hint.error{color:#802014;background:#ffefeb}
+.target{display:grid;grid-template-columns:82px 1.02fr 1.25fr 1fr;gap:8px;align-items:center;border-bottom:1px solid #365064;padding:14px 0}
+.target svg{display:block;width:78px;height:auto}
+.target strong{font-size:18px;font-weight:650;font-variant-numeric:tabular-nums}
+.target small{display:block;font-size:13px;color:#bed3dd}
+#rows{margin:6px 0 16px}
+#order{font-size:14px;color:#cadfe8}
+.export{margin-top:20px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px}
+.export p{margin-top:5px;max-width:575px}
+.switches{gap:9px;justify-content:flex-start}
+details{border-bottom:1px solid #d1dde0;padding:18px 3px}
+summary{font-weight:650;cursor:pointer}
+details p{max-width:790px;margin:12px 0 4px}
+pre{overflow:auto;background:#10283e;color:#dbf4fa;border-radius:10px;padding:20px;font-size:13px}
+footer{padding:20px 0 18px;font-size:14px;color:var(--sub)}
+.feedback{margin-top:23px;background:#e4eeef;border-radius:13px;padding:18px 21px}
+.feedback a{display:inline-block}
+#saved{font-size:14px;color:var(--green)}
+@media(max-width:910px){.panels{grid-template-columns:1fr}.export{grid-template-columns:1fr}.target{grid-template-columns:85px 1fr 1fr 1fr}.target strong{font-size:18px}}
+@media(max-width:560px){header>div,main{padding:16px}.panel{padding:17px}.target{grid-template-columns:54px auto auto auto;gap:7px}.target svg{width:53px}.target strong{font-size:15px}.target small{font-size:12px}.lead{font-size:16px}.grid{gap:8px}.grid.head{font-size:12px}.grid strong{font-size:14px}.links{gap:13px}h2{font-size:20px}button{padding:10px 12px}.export{gap:13px}.switches button{flex-grow:1}.dot{margin-right:5px}input{padding:10px 6px}.dark .row{align-items:flex-start}}
+</style></head>
+<body>
+<header><div><div class="brand">SSTIM<span>Target exchange</span></div><div class="links"><a href="https://github.com/ttm/sstim-exchange">Source code ↗</a><a href="https://colab.research.google.com/github/ttm/sstim-exchange/blob/main/exchange.ipynb">Notebook ↗</a><a href="https://github.com/ttm/sstim-exchange/releases/tag/demo-1">Dataset ↗</a></div></div></header>
+<main><h1>Same targets, different order</h1>
+<p class="lead">Change a frequency or starting angle. Follow each label from a visual layout to the event order used for analysis. This example displays no flicker and plays no sound.</p>
+<div class="panels">
+<section class="panel">
+<div class="row"><div><div class="label">01 &nbsp; / &nbsp; Layout</div><h2>Target settings</h2></div><button id="reset">Reset</button></div>
+<div class="grid head"><span>XML label</span><span>Rate (Hz)</span><span>Start (°)</span></div>
+<div class="grid"><strong><i class="dot a"></i>1. first</strong><input id="f1" type="number" required min="0.01" max="1000" step="0.01" value="12.6" aria-label="First frequency in Hz"><input id="d1" type="number" required min="-360" max="360" step="1" value="90" aria-label="First angle in degrees"></div>
+<div class="grid"><strong><i class="dot b"></i>2. second</strong><input id="f2" type="number" required min="0.01" max="1000" step="0.01" value="8.2" aria-label="Second frequency in Hz"><input id="d2" type="number" required min="-360" max="360" step="1" value="-45" aria-label="Second angle in degrees"></div>
+<p class="small" id="guide">The two sine targets keep their labels. A full turn is 360°, one cycle or 2π radians.</p>
+<div id="hint" role="status"></div>
+</section>
+<section class="panel dark">
+<div class="row"><div><div class="label">02 &nbsp; / &nbsp; Analysis</div><h2>Event order</h2></div><button id="flip">Swap order ⇄</button></div>
+<div id="rows" aria-live="polite"></div><p id="order"></p>
+</section></div>
+<section class="panel export">
+<div><h2>Take the example with you</h2><p class="small">Download the layout and its SSTIM description. The JSON file gives the expected arrays for your chosen event order.</p><div id="saved" role="status"></div></div>
+<div class="switches"><button id="xml">XML</button><button id="json">JSON</button><button class="primary" id="ttl">Download Turtle ↓</button></div>
+</section>
+<details><summary>Inspect the SSTIM Turtle file</summary><pre id="preview"></pre></details>
+<details><summary>Verify the result in Python</summary>
+<p>Save the Turtle and JSON downloads together with <a href="https://github.com/ttm/sstim-exchange/blob/main/ssvep_targets.py">ssvep_targets.py</a>. Install <code>sstim==0.5.1</code> and <code>numpy</code> in a Python 3.10+ environment, then run this check in the same folder.</p>
+<pre>import json
+from pathlib import Path
+import numpy as np
+from ssvep_targets import load_targets
+
+expected = json.loads(Path("expected.json").read_text())
+rates, phases = load_targets("targets.ttl", expected["labels"])
+np.testing.assert_allclose(rates, expected["hz"])
+np.testing.assert_allclose(phases, expected["phase_pi"])
+print("Both targets matched.")</pre>
+<p>The Python reader runs SSTIM Full 0.22.0 validation. The browser checks the numbers and fills a fixed example template. Use a unique base IRI for each layout before combining graphs. The source XML contains just the fields the exporter needs.</p></details>
+<details><summary>What does this demonstrate?</summary>
+<p>The <a href="https://github.com/neuroergoISAE/FlickersOnTop/pull/7">proposed FlickersOnTop exporter</a> converts angles to fractions of a cycle. The <a href="https://github.com/TBC-TJU/MetaBCI/pull/122">proposed MetaBCI reader</a> recovers frequencies and phase coefficients by label. The browser illustrates this convention with synthetic settings. Neither project’s software runs in this page.</p>
+<p>The file describes configured targets only. It cannot establish display timing, exposure or a participant’s response. Angles are rounded to 12 decimal places in cycles. Full rotations wrap to zero.</p></details>
+<div class="feedback"><strong>Trying it with another tool?</strong> <a href="https://github.com/ttm/sstim-exchange/issues/new?template=replication.md">Share a replication result ↗</a><p class="small">Successful imports and mismatches are both useful. Use synthetic data only. Reports are public.</p></div>
+<footer>Independent demonstration by the SSTIM maintainer · <a href="https://w3id.org/sstim">SSTIM vocabulary</a> · <a href="https://github.com/ttm/sstim-exchange/blob/main/REPORT.md">Technical note</a>. All calculations run locally.</footer>
+</main>
+<script>
+"use strict";
+const template="@prefix : <https://example.org/stimuli/transfer/> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix sstim: <https://w3id.org/sstim#> .\n@prefix sstim-ex: <https://w3id.org/sstim/exposure#> .\n@prefix sstim-v: <https://w3id.org/sstim/vocab#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n:stimulus a sstim:StimulusSpecification ;\n    rdfs:label \"FlickersOnTop target layout\" ;\n    dct:description \"Configured waveforms, rates and starting phases before display timing.\" ;\n    sstim:hasSignal :signal-1,\n        :signal-2 ;\n    sstim:hasStimulusChannel :channel-1,\n        :channel-2 ;\n    sstim:stimulusRegime \"determinate\" .\n\n:channel-1 a sstim-ex:StimulusChannel ;\n    rdfs:label \"1. first\" ;\n    sstim:hasSignalRendering :rendering-1 ;\n    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;\n    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;\n    sstim-ex:hasInitialPhase @C1 ;\n    sstim-ex:perceivedModality sstim-ex:modalityVisual .\n\n:channel-2 a sstim-ex:StimulusChannel ;\n    rdfs:label \"2. second\" ;\n    sstim:hasSignalRendering :rendering-2 ;\n    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;\n    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;\n    sstim-ex:hasInitialPhase @C2 ;\n    sstim-ex:perceivedModality sstim-ex:modalityVisual .\n\n:rendering-1 a sstim:SignalRendering ;\n    rdfs:label \"1. first: direct-presentation onto luminance\" ;\n    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;\n    sstim:hasRenderingPresence sstim-v:presencePhysical ;\n    sstim:rendersOntoParameter sstim-v:paramLuminance ;\n    sstim:rendersSignal :signal-1 .\n\n:rendering-2 a sstim:SignalRendering ;\n    rdfs:label \"2. second: direct-presentation onto luminance\" ;\n    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;\n    sstim:hasRenderingPresence sstim-v:presencePhysical ;\n    sstim:rendersOntoParameter sstim-v:paramLuminance ;\n    sstim:rendersSignal :signal-2 .\n\n:signal-1 a sstim:StimulationSignal ;\n    rdfs:label \"@F1 Hz sine\" ;\n    sstim:hasSignalShape sstim-v:shapeSine ;\n    sstim:hzMax @F1 ;\n    sstim:hzMin @F1 .\n\n:signal-2 a sstim:StimulationSignal ;\n    rdfs:label \"@F2 Hz sine\" ;\n    sstim:hasSignalShape sstim-v:shapeSine ;\n    sstim:hzMax @F2 ;\n    sstim:hzMin @F2 .\n\n";
+const el=id=>document.getElementById(id);
+let reverse=true,files={};
+const fix=n=>Number(n.toFixed(12));
+const dec=n=>Number.isInteger(n)?n+".0":String(n);
+function row(t){
+ const a=t.deg*Math.PI/180, x=42+29*Math.cos(a),y=42-29*Math.sin(a);
+ const tint=t.id===1?"#68eacf":"#ffc083";
+ const short=n=>String(Number(n.toFixed(4)));
+ return '<div class="target"><svg viewBox="0 0 84 84" aria-hidden="true">'+
+ '<circle cx="42" cy="42" r="32" fill="#0b2032" stroke="#688298"/>'+
+ '<path d="M 5 42 h 74 M42 5 v74" stroke="#40586e" stroke-dasharray="3 4"/>'+
+ '<path d="M42 42 L'+x+' '+y+'" stroke="'+tint+'" stroke-width="2.7"/>'+
+ '<circle cx="'+x+'" cy="'+y+'" r="4.3" fill="'+tint+'"/>'+
+ '<circle cx="42" cy="42" r="2" fill="#ffffff"/></svg>'+
+ '<div><strong style="color:'+tint+'">'+t.label+'</strong><small>'+t.hz+' Hz</small></div>'+
+ '<div><strong>'+short(t.cycle)+'</strong><small>cycles</small></div>'+
+ '<div><strong>'+short(t.pi)+'π</strong><small>radians</small></div></div>';
+}
+function update(){
+ el("saved").textContent="";
+ const good=Array.from(document.querySelectorAll("input")).every(i=>i.validity.valid&&Number.isFinite(i.valueAsNumber));
+ for(const k of ["ttl","json","xml","flip"])el(k).disabled=!good;
+ el("hint").classList.toggle("error",!good);
+ if(!good){
+  files={};el("rows").replaceChildren();el("preview").textContent="";
+  el("order").textContent="Complete both targets to see the event list.";
+  el("hint").textContent="Use 0.01–1000 Hz with up to two decimals. Enter whole angles from −360° to 360°.";return;
+ }
+ const source=[1,2].map(id=>{
+  const hz=Number(el("f"+id).valueAsNumber.toFixed(2)),deg=el("d"+id).valueAsNumber;
+  const wrapped=((deg%360)+360)%360,cycle=fix(wrapped/360);
+  return {id,hz,deg,wrapped,cycle,pi:fix(cycle*2),label:id===1?"1. first":"2. second"};
+ });
+ const events=reverse?source.slice().reverse():source;
+ el("rows").innerHTML=events.map(row).join("");
+ const t=events[0];
+ el("hint").textContent=t.label+" leads. "+t.deg+"° "+(t.deg!==t.wrapped?"wraps to "+t.wrapped+"° and ":"")+"gives "+t.cycle+" cycles.";
+ el("order").textContent=(reverse?"Reversed":"Original")+" order · "+
+   (events[0].hz===events[1].hz?"Equal frequencies make labels essential.":"The rate and phase travel with each label.");
+ let ttl=template;
+ for(const t of source)ttl=ttl.replaceAll("@F"+t.id,dec(t.hz)).replaceAll("@C"+t.id,dec(t.cycle));
+ const xml="<ArrayOfFlicker>\n"+source.map(t=>"  <Flicker>\n    <Name>"+t.label.slice(3)+"</Name><Frequency>"+t.hz+"</Frequency><Phase>"+t.deg+"</Phase><Type>Sine</Type>\n  </Flicker>").join("\n")+"\n</ArrayOfFlicker>\n";
+ const json=JSON.stringify({labels:events.map(t=>t.label),hz:events.map(t=>t.hz),phase_pi:events.map(t=>t.pi)},null,2)+"\n";
+ files={ttl,xml,json};el("preview").textContent=ttl;
+}
+for(const i of document.querySelectorAll("input"))i.oninput=update;
+el("flip").onclick=()=>{reverse=!reverse;update()};
+el("reset").onclick=()=>{for(const i of document.querySelectorAll("input"))i.value=i.defaultValue;reverse=true;update()};
+for(const [kind,mime] of Object.entries({xml:"application/xml",json:"application/json",ttl:"text/turtle"})){
+ el(kind).onclick=()=>{
+  update();if(!files[kind])return;
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([files[kind]],{type:mime+";charset=utf-8"}));
+  a.download=kind==="json"?"expected.json":"targets."+kind;
+  a.click();URL.revokeObjectURL(a.href);
+  el("saved").textContent="Download requested for "+a.download;
+ }
+}
+update();
+</script></body></html>
