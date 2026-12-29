@@ -1,0 +1,68 @@
+{
+  "@context": {
+    "name": "https://schema.org/name",
+    "version": "https://schema.org/version",
+    "text": "https://schema.org/text",
+    "source": {
+      "@id": "http://purl.org/dc/terms/source",
+      "@type": "@id"
+    },
+    "documented": {
+      "@id": "https://example.org/pad/documented",
+      "@type": "@id"
+    },
+    "excluded": {
+      "@id": "https://example.org/pad/excluded",
+      "@type": "@id"
+    },
+    "requiresLink": {
+      "@id": "https://example.org/pad/requiresLink",
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://example.org/pad/1.0",
+      "@type": "https://schema.org/Product",
+      "name": "Demo Pad One",
+      "version": "1.0",
+      "source": "https://example.org/pad/guide/1.0",
+      "documented": [
+        "https://w3id.org/sstim/exposure#mediumMechanicalVibration"
+      ],
+      "excluded": [
+        "https://w3id.org/sstim/exposure#mediumVisualLight"
+      ],
+      "requiresLink": []
+    },
+    {
+      "@id": "https://example.org/pad/1.1",
+      "@type": "https://schema.org/Product",
+      "name": "Demo Pad One",
+      "version": "1.1",
+      "source": "https://example.org/pad/guide/1.1",
+      "documented": [
+        "https://w3id.org/sstim/exposure#mediumMechanicalVibration",
+        "https://example.org/pad/pairedTiming"
+      ],
+      "excluded": [
+        "https://w3id.org/sstim/exposure#mediumVisualLight"
+      ],
+      "requiresLink": [
+        "https://example.org/pad/pairedTiming"
+      ]
+    },
+    {
+      "@id": "https://example.org/pad/guide/1.0",
+      "@type": "https://schema.org/TechArticle",
+      "name": "Controller guide 1.0 · Outputs",
+      "text": "Pressing the trigger makes the pad vibrate. The pad has no light output."
+    },
+    {
+      "@id": "https://example.org/pad/guide/1.1",
+      "@type": "https://schema.org/TechArticle",
+      "name": "Controller guide 1.1 · Outputs and pairing",
+      "text": "Pressing the trigger makes the pad vibrate. The pad has no light output. Two pads can start vibrating together only when connected by a Link cable."
+    }
+  ]
+}

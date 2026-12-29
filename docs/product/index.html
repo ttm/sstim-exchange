@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can these pads start together? · SSTIM product example</title>
+<meta name="description" content="Check a fictional haptic pad against two controller guides. Reuse SSTIM identifiers, download source-linked data and test how an AI assistant handles missing evidence.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132e3a;--navy:#112c3d;--green:#006756;--mint:#79efd2;--muted:#4b606a;--line:#cbd9d9}
+body{margin:0;color:var(--ink);background:#f5f7f5;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1160px;padding:0 32px;margin:auto}
+header{background:#0b1c2e;color:white}
+nav,.row,.actions,.selects,.option,.brand,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+nav,.row,footer{justify-content:space-between}
+nav{min-height:64px;padding:14px 0}
+a{color:var(--green);font-weight:620;text-underline-offset:3px}
+nav .actions{gap:16px}nav a{font-size:14px;color:#ebfaf8;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.brand{font-size:14px;color:#ccdae0}
+.brand b{color:var(--mint);font-size:16px;letter-spacing:2px;border-right:1px solid #536a7b;padding-right:14px}
+h1,h2,h3,p,blockquote,fieldset,legend{margin:0;padding:0}
+h1,h2,h3{line-height:1.13;letter-spacing:-.032em}
+h1{font-size:clamp(35px,4vw,53px);margin:7px 0 12px}
+h2{font-size:23px}
+h3{font-size:20px}
+.intro{padding:34px 0 24px}
+.intro p{font-size:18px;color:var(--muted);max-width:775px}
+.label,legend{font-size:12px;letter-spacing:1.25px;text-transform:uppercase;font-weight:720;color:var(--green)}
+.panels,.paths{display:grid;grid-template-columns:0.93fr 1.07fr;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:25px;min-width:0}
+fieldset{border:none;min-width:0}
+.option{position:relative;cursor:pointer;flex-wrap:nowrap;gap:12px;background:#fafbfa;border:1px solid #cdd8dd;padding:12px;border-radius:11px;margin-top:10px;font-weight:585;line-height:1.35}
+.option:has(input:checked){background:#e8f7f1;border-color:#037563;box-shadow:inset 0 0 0 .5px #037563;color:#025647}
+input{accent-color:var(--green);width:18px;height:18px;margin:0;flex:none}
+button,select,.button{font:inherit;color:var(--ink);cursor:pointer;font-size:15px;line-height:1.35;background:white;border:1px solid #b7c8cc;padding:11px 14px;border-radius:9px;font-weight:600}
+select{appearance:auto;width:100%;margin-top:7px}
+.button{display:inline-block;text-decoration:none}
+.button:hover,button:hover,select:hover,.option:hover{border-color:var(--green)}
+.primary{background:#006756;border-color:#006756;color:white}
+.primary:hover{background:#034d43}
+:focus-visible,.option:has(:focus-visible){outline:3px solid #db8631;outline-offset:3px}
+.selects{display:grid;grid-template-columns:1fr 1.13fr;align-items:start;margin-top:21px}
+.selects label{font-size:14px;font-weight:620;min-width:0}
+.small{color:var(--muted);font-size:14px}
+.try{border-top:1px solid #e1e9e7;margin-top:21px;padding-top:13px;font-size:14px;color:var(--muted)}
+.dark{background:var(--navy);color:white;border-color:transparent;display:flex;flex-direction:column;gap:15px}
+.dark .label{color:#abd2df}
+.status{background:#a3f4dc;color:#0c4c45;font-weight:720;font-size:13px;padding:5px 12px;border-radius:40px}
+.status[data-state=unknown]{background:#e0e5f8;color:#233c67}
+.status[data-state=conditional]{background:#ffe0a2;color:#583900}
+.status[data-state=excluded]{background:#ffd3c6;color:#702d1c}
+.dark h2{font-size:clamp(27px,3vw,35px);margin:4px 0 9px;letter-spacing:-.035em;text-wrap:balance}
+.reason{color:#e0ebee;max-width:53ch}
+.evidence{margin-top:auto;border-radius:12px;background:#1e3c4d;padding:17px 18px}
+.evidence .label{font-size:11px;color:var(--mint)}
+blockquote{font-size:16px;line-height:1.45;margin-top:7px;color:#f5fbfb}
+.dark .small{color:#c4dbe3}
+.dark a{color:var(--mint)}
+#ref{overflow-wrap:anywhere}
+.kit{margin:18px 0;background:#fff}
+.kit p{margin:7px 0 0}
+.actions{gap:9px}
+details{border-top:1px solid #dae4e4;margin-top:18px;padding-top:16px}
+summary{font-weight:630;cursor:pointer}
+pre{color:#e4f6fb;background:#112c3d;padding:17px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;border-radius:10px;line-height:1.55}
+code{font-size:.92em;overflow-wrap:anywhere}
+.paths{grid-template-columns:1fr 1fr}
+.paths p{margin:10px 0 17px;color:var(--muted)}
+.paths h3{margin-top:8px}
+.paths .independent{background:#e8f5f0;border-color:#c3dfd5}
+footer{padding:22px 0 32px;gap:10px}
+#saved{color:var(--green);font-size:14px}
+#saved:empty{display:none}
+@media(max-width:850px){.panels{grid-template-columns:1fr}.wrap{padding:0 22px}.intro{padding-top:25px}}
+@media(max-width:620px){.wrap{padding:0 15px}.card{padding:18px}.paths{grid-template-columns:1fr}nav{gap:8px}nav .actions{gap:9px}nav a{font-size:13px}.brand{gap:8px}.brand b{padding-right:8px}.intro p{font-size:16px}.actions{gap:8px}.button,button{padding:10px 12px}.selects{gap:10px}select{font-size:16px;padding:9px 5px}.option{font-size:15px}.intro{padding:21px 0 19px}.panels,.paths{gap:12px}.kit{margin:12px 0}.dark{gap:12px}}
+@media(max-width:360px){.selects{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Exchange examples">
+<div class="brand"><b>SSTIM</b> Product example</div>
+<div class="actions"><a href="../">Target exchange</a> <a href="#services">Paid integration</a> <a href="https://github.com/ttm/sstim-exchange/tree/main/docs/product">Source files ↗</a></div>
+</nav></div></header>
+<main class="wrap">
+<div class="intro">
+<div class="label">Demo Pad One &nbsp; / &nbsp; Fictional haptic device</div>
+<h1>What can this pad do?</h1>
+<p>Pick a buyer’s question. Change the controller version and check the answer against the guide. The same record can inform a product search or an AI assistant.</p>
+</div>
+<noscript>Turn on JavaScript for the interactive comparison. The <a href="https://github.com/ttm/sstim-exchange/tree/main/docs/product">source files</a> include the guides and examples.</noscript>
+<div class="panels">
+<section class="card" aria-label="Product configuration">
+<fieldset><legend>Buyer’s question</legend>
+<label class="option"><input type="radio" name="feature" value="sync" checked>Can two pads vibrate together?</label>
+<label class="option"><input type="radio" name="feature" value="vibration">Can I trigger a vibration?</label>
+<label class="option"><input type="radio" name="feature" value="light">Can the pad show a light cue?</label>
+</fieldset>
+<div class="selects">
+<label>Controller<select id="version"><option>1.0</option><option selected>1.1</option><option>2.0</option></select></label>
+<label id="linkLabel">Link cable<select id="link"><option value="unknown">Unsure</option><option value="yes">Connected</option><option value="no">Absent</option></select></label>
+</div>
+<p class="try" id="tip"></p>
+</section>
+<section class="card dark" aria-label="Evidence and answer" aria-live="polite" aria-atomic="true">
+<div class="row"><span class="label" id="revision"></span><span class="status" id="status"></span></div>
+<div><h2 id="answer"></h2><p class="reason" id="reason"></p></div>
+<div class="evidence"><div class="label" id="guide"></div><blockquote id="quote"></blockquote></div>
+<div class="small" id="ref"></div>
+</section>
+</div>
+<section class="card kit">
+<div class="row"><div><h2>Try it in your own tools</h2>
+<p class="small">Use the same two manuals and a shared set of identifiers.</p></div>
+<div class="actions"><button id="share">Copy example link</button><button id="jsonld">JSON-LD ↓</button><button id="ttl">Turtle ↓</button><button id="prompt" class="primary">AI test prompt ↓</button></div></div>
+<p id="saved" role="status"></p>
+<details><summary>Test an AI assistant with and without the record</summary>
+<p>Download a text file with two prompts for the current question. Run each in a fresh conversation using the same model and settings. Check the version, conditions and source against the answer above. A justified “unknown” can be correct.</p>
+<p>The result on this page comes from local rules. No model runs here. A single comparison cannot establish a general accuracy improvement.</p>
+</details>
+<details><summary>Inspect the data and reproduce the lookup</summary>
+<p>The <a href="https://w3id.org/sstim/exposure#mediumMechanicalVibration">mechanical vibration</a> and <a href="https://w3id.org/sstim/exposure#mediumVisualLight">visual light</a> identifiers come from SSTIM 0.22.0. The sample catalog defines its own fields for documented features, exclusions and the cable requirement. Nothing here is an official SSTIM product record or a hardware test.</p>
+<p>Save <a href="pad.jsonld" download>pad.jsonld</a> next to <a href="https://github.com/ttm/sstim-exchange/blob/main/docs/product/lookup.py">lookup.py</a> and run this command with Python 3.10 or later.</p>
+<pre id="command"></pre>
+<pre id="source"></pre>
+</details>
+</section>
+<div class="paths">
+<section class="card">
+<div class="label">Open source</div>
+<h3>Build your own integration</h3>
+<p>Adapt the reader, check a manual and share a reproducible example. You can also support SSTIM’s open tools through Open Collective.</p>
+<div class="actions"><a href="https://github.com/ttm/sstim-exchange/tree/main/docs/product">Get the code ↗</a> · <a href="https://opencollective.com/sstim-open-sensory-stimulation">Support SSTIM ↗</a></div>
+</section>
+<section class="card independent" id="services">
+<div class="label">Independent paid consulting</div>
+<h3>Check a question about your product</h3>
+<p>Give partners a searchable record for each model and check how accurately an AI assistant explains it. For a private quote, send a public product link, the version and one buyer question.</p>
+<a id="inquiry" href="mailto:renato@junto.space?subject=SSTIM%20integration%20inquiry&amp;body=Public%20product%20link%3A%20%0AVersion%3A%20%0ABuyer%20question%3A%20">Ask Renato about paid integration ↗</a><div class="small">renato@junto.space</div>
+</section>
+</div>
+<footer class="small">Independent example by Renato Fabbri · Consulting is separate from SSTIM participation and does not buy listing or endorsement.<a href="https://w3id.org/sstim">SSTIM reference ↗</a></footer>
+</main>
+<script type="application/json" id="catalog">
+{
+  "@context": {
+    "name": "https://schema.org/name",
+    "version": "https://schema.org/version",
+    "text": "https://schema.org/text",
+    "source": {
+      "@id": "http://purl.org/dc/terms/source",
+      "@type": "@id"
+    },
+    "documented": {
+      "@id": "https://example.org/pad/documented",
+      "@type": "@id"
+    },
+    "excluded": {
+      "@id": "https://example.org/pad/excluded",
+      "@type": "@id"
+    },
+    "requiresLink": {
+      "@id": "https://example.org/pad/requiresLink",
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://example.org/pad/1.0",
+      "@type": "https://schema.org/Product",
+      "name": "Demo Pad One",
+      "version": "1.0",
+      "source": "https://example.org/pad/guide/1.0",
+      "documented": [
+        "https://w3id.org/sstim/exposure#mediumMechanicalVibration"
+      ],
+      "excluded": [
+        "https://w3id.org/sstim/exposure#mediumVisualLight"
+      ],
+      "requiresLink": []
+    },
+    {
+      "@id": "https://example.org/pad/1.1",
+      "@type": "https://schema.org/Product",
+      "name": "Demo Pad One",
+      "version": "1.1",
+      "source": "https://example.org/pad/guide/1.1",
+      "documented": [
+        "https://w3id.org/sstim/exposure#mediumMechanicalVibration",
+        "https://example.org/pad/pairedTiming"
+      ],
+      "excluded": [
+        "https://w3id.org/sstim/exposure#mediumVisualLight"
+      ],
+      "requiresLink": [
+        "https://example.org/pad/pairedTiming"
+      ]
+    },
+    {
+      "@id": "https://example.org/pad/guide/1.0",
+      "@type": "https://schema.org/TechArticle",
+      "name": "Controller guide 1.0 · Outputs",
+      "text": "Pressing the trigger makes the pad vibrate. The pad has no light output."
+    },
+    {
+      "@id": "https://example.org/pad/guide/1.1",
+      "@type": "https://schema.org/TechArticle",
+      "name": "Controller guide 1.1 · Outputs and pairing",
+      "text": "Pressing the trigger makes the pad vibrate. The pad has no light output. Two pads can start vibrating together only when connected by a Link cable."
+    }
+  ]
+}
+</script>
+<script type="text/turtle" id="turtle">
+@prefix schema: <https://schema.org/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix sstim-ex: <https://w3id.org/sstim/exposure#> .
+@prefix demo: <https://example.org/pad/> .
+
+<https://example.org/pad/1.0> a schema:Product ;
+    schema:name "Demo Pad One" ;
+    schema:version "1.0" ;
+    dct:source <https://example.org/pad/guide/1.0> ;
+    demo:documented sstim-ex:mediumMechanicalVibration ;
+    demo:excluded sstim-ex:mediumVisualLight .
+
+<https://example.org/pad/1.1> a schema:Product ;
+    schema:name "Demo Pad One" ;
+    schema:version "1.1" ;
+    dct:source <https://example.org/pad/guide/1.1> ;
+    demo:documented sstim-ex:mediumMechanicalVibration, <https://example.org/pad/pairedTiming> ;
+    demo:excluded sstim-ex:mediumVisualLight ;
+    demo:requiresLink <https://example.org/pad/pairedTiming> .
+
+<https://example.org/pad/guide/1.0> a schema:TechArticle ;
+    schema:name "Controller guide 1.0 · Outputs" ;
+    schema:text "Pressing the trigger makes the pad vibrate. The pad has no light output." .
+
+<https://example.org/pad/guide/1.1> a schema:TechArticle ;
+    schema:name "Controller guide 1.1 · Outputs and pairing" ;
+    schema:text "Pressing the trigger makes the pad vibrate. The pad has no light output. Two pads can start vibrating together only when connected by a Link cable." .
+</script>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+const graphText=byId('catalog').textContent.trim()+'\n';
+const graph=JSON.parse(graphText)['@graph'];
+const lookup={
+  sync:'https://example.org/pad/pairedTiming',
+  vibration:'https://w3id.org/sstim/exposure#mediumMechanicalVibration',
+  light:'https://w3id.org/sstim/exposure#mediumVisualLight'
+};
+const tags={documented:'Documented',conditional:'Conditional',excluded:'Ruled out',unknown:'Unknown'};
+function resolveFeature(item,key,cable){
+  const iri=lookup[key];
+  if(!item) return ['unknown','We need the 2.0 guide.','Neither source covers this controller. A result for an earlier version does not establish what 2.0 supports.'];
+  if(item.excluded.includes(iri)) return ['excluded','No light cue.','The guide explicitly rules out light output. A vibration cue is a separate capability.'];
+  if(!item.documented.includes(iri) || (key==='sync' && !item.documented.includes(lookup.vibration))) return ['unknown','The guide leaves this open.','Version 1.0 documents vibration on one pad. It says nothing about shared timing. Ask for the pairing specification.'];
+  if(item.requiresLink.includes(iri)){
+    if(cable==='no') return ['excluded','No, the cable is required.','This setup lacks the Link cable specified for a shared start. The controller supports pairing when the cable is present.'];
+    if(cable==='unknown') return ['conditional','Only with a Link cable.','Controller 1.1 supports a shared start. Check whether the two pads will be connected before promising this feature.'];
+    return ['documented','Yes, with the cable connected.','The setup meets the stated requirement for a shared start. The guide gives no timing tolerance.'];
+  }
+  return ['documented','Yes, on command.','The trigger activates mechanical vibration. The guide gives no vibration strength or frequency.'];
+}
+function comparison(question,version,key,cable) {
+  const sources=graph.filter(n=>n.text).map(n=>n.name+'\n'+n.text).join('\n\n');
+  const common='Use only the supplied fictional product information. State the version, cite the matching guide and preserve any conditions. If a guide is missing or silent, say so. Do not infer a feature from another version.\n\nDemo Pad One, controller '+version+(key==='sync'?'. Link cable status: '+({yes:'connected',no:'absent',unknown:'unspecified'})[cable]:'')+'. '+question+'\n\n'+sources;
+  return 'Use each block separately in a fresh conversation. Keep the model and settings fixed.\n\n--- A. Manuals alone ---\n'+common+
+    '\n\n--- B. Same manuals plus the catalog ---\n'+common+
+    '\n\nStructured catalog. The fields documented and excluded give the guide’s statements. A requiresLink entry means a Link cable is necessary for that feature. Missing entries mean unknown. The local identifier pairedTiming means two pads can start vibrating together. SSTIM 0.22.0 identifies mechanical vibration and visual light.\n'+graphText;
+}
+let promptText,fileKey,exampleQuery;
+function update(){
+  const selected=document.querySelector('input[name=feature]:checked');
+  const key=selected.value,version=byId('version').value,cable=byId('link').value;
+  const item=graph.find(n=>n.version===version);
+  const manual=item && graph.find(n=>n['@id']===item.source);
+  const [state,answer,reason]=resolveFeature(item,key,cable);
+  byId('linkLabel').hidden=key!=='sync';
+  byId('revision').textContent='Controller '+version;
+  byId('status').textContent=tags[state];
+  byId('status').dataset.state=state;
+  byId('answer').textContent=answer;
+  byId('reason').textContent=reason;
+  byId('guide').textContent=manual?.name||'Available sources';
+  byId('quote').textContent=manual?'“'+manual.text+'”':'The sample contains guides for 1.0 and 1.1 only.';
+  byId('tip').textContent=key==='sync'
+    ? (version==='1.1'?'Try changing the cable setting, then switch to 1.0. Does the earlier guide make the same promise?':'Try controller 1.1. Its guide specifies a condition for starting both pads together.')
+    : 'Try controller 2.0. Can you reach the same conclusion without its guide?';
+  const ref=byId('ref');
+  ref.replaceChildren();
+  {
+    const link=document.createElement('a');
+    link.href=lookup[key==='sync'?'vibration':key];link.textContent=key!=='light'?'Mechanical vibration ↗':'Visual light ↗';
+    ref.append('SSTIM 0.22.0 · ',link);
+    if(key==='sync')ref.append(' · Pairing rule from the sample catalog');
+  }
+  const linkArg=key==='sync'?cable:'unknown';
+  byId('command').textContent='python3 lookup.py '+version+' '+key+' '+linkArg+'\nExpected result: '+state;
+  byId('source').textContent=item?JSON.stringify({'@context':JSON.parse(graphText)['@context'],'@graph':[item,manual]},null,2):'No entry for controller '+version;
+  promptText=comparison(selected.parentElement.textContent.trim(),version,key,cable);
+  exampleQuery=new URLSearchParams({version,feature:key,cable:linkArg}).toString();
+  fileKey='pad-'+version+'-'+key+(key==='sync'?'-'+cable:'');
+  byId('saved').textContent='';
+}
+function download(name,data,type){
+  const a=document.createElement('a');
+  const url=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}));
+  a.href=url;a.download=name;
+  document.body.append(a);a.click();a.remove();
+  URL.revokeObjectURL(url);
+  byId('saved').textContent='Download requested for '+name;
+}
+for(const input of document.querySelectorAll('input,select')) input.addEventListener('change',update);
+byId('jsonld').onclick=()=>download('pad.jsonld',graphText,'application/ld+json');
+byId('ttl').onclick=()=>download('pad.ttl',byId('turtle').textContent.trim()+'\n','text/turtle');
+byId('prompt').onclick=()=>download(fileKey+'.txt',promptText,'text/plain');
+byId('share').onclick=async()=>{
+  const permalink='https://ttm.github.io/sstim-exchange/product/?'+exampleQuery;
+  try {
+    await navigator.clipboard.writeText(permalink);
+    byId('saved').textContent='Link copied for this question and setup.';
+  } catch {
+    byId('saved').textContent=permalink;
+    byId('saved').style.overflowWrap='anywhere';
+  }
+};
+const params=new URLSearchParams(location.search);
+for(const [id,key] of [['version','version'],['link','cable']]) {
+  const menu=byId(id);
+  if(Array.from(menu.options).some(opt=>opt.value===params.get(key)))menu.value=params.get(key);
+}
+for(const radio of document.querySelectorAll('input[name=feature]')){
+  if(radio.value===params.get('feature'))radio.checked=true;
+}
+update();
+</script>
+</body>
+</html>

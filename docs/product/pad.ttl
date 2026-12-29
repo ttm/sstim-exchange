@@ -1,0 +1,27 @@
+@prefix schema: <https://schema.org/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix sstim-ex: <https://w3id.org/sstim/exposure#> .
+@prefix demo: <https://example.org/pad/> .
+
+<https://example.org/pad/1.0> a schema:Product ;
+    schema:name "Demo Pad One" ;
+    schema:version "1.0" ;
+    dct:source <https://example.org/pad/guide/1.0> ;
+    demo:documented sstim-ex:mediumMechanicalVibration ;
+    demo:excluded sstim-ex:mediumVisualLight .
+
+<https://example.org/pad/1.1> a schema:Product ;
+    schema:name "Demo Pad One" ;
+    schema:version "1.1" ;
+    dct:source <https://example.org/pad/guide/1.1> ;
+    demo:documented sstim-ex:mediumMechanicalVibration, <https://example.org/pad/pairedTiming> ;
+    demo:excluded sstim-ex:mediumVisualLight ;
+    demo:requiresLink <https://example.org/pad/pairedTiming> .
+
+<https://example.org/pad/guide/1.0> a schema:TechArticle ;
+    schema:name "Controller guide 1.0 · Outputs" ;
+    schema:text "Pressing the trigger makes the pad vibrate. The pad has no light output." .
+
+<https://example.org/pad/guide/1.1> a schema:TechArticle ;
+    schema:name "Controller guide 1.1 · Outputs and pairing" ;
+    schema:text "Pressing the trigger makes the pad vibrate. The pad has no light output. Two pads can start vibrating together only when connected by a Link cable." .

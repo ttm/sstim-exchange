@@ -2,6 +2,8 @@
 
 **[Try the exchange in your browser](https://ttm.github.io/sstim-exchange/)** · No installation required. Change either starting angle, swap event order and download the XML, Turtle and expected results. The [single HTML file](docs/index.html) also works offline.
 
+**[Try the product example](https://ttm.github.io/sstim-exchange/product/)** · Can two haptic pads vibrate together? Check two fictional Demo Pad One manuals, change the controller or cable, and download the catalog and paired AI test prompts. [Run the Python lookup](docs/product/) without installing packages.
+
 [Watch the 35-second walkthrough](https://raw.githubusercontent.com/ttm/sstim-exchange/main/walkthrough.mp4) · [Run the notebook in Colab](https://colab.research.google.com/github/ttm/sstim-exchange/blob/main/exchange.ipynb) · [Download the examples](https://github.com/ttm/sstim-exchange/archive/refs/heads/main.zip)
 
 A layout editor writes starting angles in degrees. An analysis pipeline expects phase in multiples of π and the events in a different order. This example uses a small [SSTIM](https://w3id.org/sstim) file to carry each target's identity, rate, waveform and phase between the two.
@@ -43,6 +45,11 @@ Geometry, calibrated luminance, monitor refresh, trial scheduling, measured disp
 * [Eight downloadable Turtle examples](data/) contain 11 stimulus descriptions and 39 channels from five proposed integrations. Run [a local query](data/compare-10-hz.rq) to see how 10 Hz can describe different things.
 * [Three workflows for research assistants](WORKFLOWS.md) cover method extraction with source checks, comparison across publications and questions for replication.
 * [A short technical report](REPORT.md) describes the test design, failure cases and limitations. [Report an independent replication or mismatch](https://github.com/ttm/sstim-exchange/issues/new?template=replication.md) with the tool, version, settings and observed values. Please use synthetic inputs with public provenance.
+
+## Open project support and independent services
+
+- [Support SSTIM on Open Collective](https://opencollective.com/sstim-open-sensory-stimulation) or [sponsor the maintainer on GitHub](https://github.com/sponsors/ttm). Everyone can use these examples for free.
+- [Ask about paid product integration](https://ttm.github.io/sstim-exchange/product/#services) if you need a searchable record for a model and a private comparison of AI answers against your manuals. Independent consulting carries no listing or review privileges.
 
 ## Provenance and reuse
 
