@@ -1,0 +1,197 @@
+@prefix : <https://example.org/layouts/demo/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sstim: <https://w3id.org/sstim#> .
+@prefix sstim-ex: <https://w3id.org/sstim/exposure#> .
+@prefix sstim-v: <https://w3id.org/sstim/vocab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:stimulus a sstim:StimulusSpecification ;
+    rdfs:label "FlickersOnTop target layout" ;
+    dct:description "Configured waveforms, rates and starting phases before display timing." ;
+    sstim:hasSignal :signal-1,
+        :signal-2,
+        :signal-3,
+        :signal-4,
+        :signal-5,
+        :signal-6,
+        :signal-7,
+        :signal-8 ;
+    sstim:hasStimulusChannel :channel-1,
+        :channel-2,
+        :channel-3,
+        :channel-4,
+        :channel-5,
+        :channel-6,
+        :channel-7,
+        :channel-8 ;
+    sstim:stimulusRegime "determinate" .
+
+:channel-1 a sstim-ex:StimulusChannel ;
+    rdfs:label "1. Flicker" ;
+    sstim:hasSignalRendering :rendering-1 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.0 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-2 a sstim-ex:StimulusChannel ;
+    rdfs:label "2. Flicker" ;
+    sstim:hasSignalRendering :rendering-2 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.0 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-3 a sstim-ex:StimulusChannel ;
+    rdfs:label "3. Flicker" ;
+    sstim:hasSignalRendering :rendering-3 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.0 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-4 a sstim-ex:StimulusChannel ;
+    rdfs:label "4. Flicker" ;
+    sstim:hasSignalRendering :rendering-4 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.0 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-5 a sstim-ex:StimulusChannel ;
+    rdfs:label "5. Flicker" ;
+    sstim:hasSignalRendering :rendering-5 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.0 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-6 a sstim-ex:StimulusChannel ;
+    rdfs:label "6. Flicker" ;
+    sstim:hasSignalRendering :rendering-6 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.0 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-7 a sstim-ex:StimulusChannel ;
+    rdfs:label "7. Flicker" ;
+    sstim:hasSignalRendering :rendering-7 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.0 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-8 a sstim-ex:StimulusChannel ;
+    rdfs:label "8. Flicker" ;
+    sstim:hasSignalRendering :rendering-8 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.0 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:rendering-1 a sstim:SignalRendering ;
+    rdfs:label "1. Flicker: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-1 .
+
+:rendering-2 a sstim:SignalRendering ;
+    rdfs:label "2. Flicker: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-2 .
+
+:rendering-3 a sstim:SignalRendering ;
+    rdfs:label "3. Flicker: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-3 .
+
+:rendering-4 a sstim:SignalRendering ;
+    rdfs:label "4. Flicker: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-4 .
+
+:rendering-5 a sstim:SignalRendering ;
+    rdfs:label "5. Flicker: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-5 .
+
+:rendering-6 a sstim:SignalRendering ;
+    rdfs:label "6. Flicker: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-6 .
+
+:rendering-7 a sstim:SignalRendering ;
+    rdfs:label "7. Flicker: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-7 .
+
+:rendering-8 a sstim:SignalRendering ;
+    rdfs:label "8. Flicker: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-8 .
+
+:signal-1 a sstim:StimulationSignal ;
+    rdfs:label "1 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 1.0 ;
+    sstim:hzMin 1.0 .
+
+:signal-2 a sstim:StimulationSignal ;
+    rdfs:label "1 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 1.0 ;
+    sstim:hzMin 1.0 .
+
+:signal-3 a sstim:StimulationSignal ;
+    rdfs:label "1 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 1.0 ;
+    sstim:hzMin 1.0 .
+
+:signal-4 a sstim:StimulationSignal ;
+    rdfs:label "1 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 1.0 ;
+    sstim:hzMin 1.0 .
+
+:signal-5 a sstim:StimulationSignal ;
+    rdfs:label "1 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 1.0 ;
+    sstim:hzMin 1.0 .
+
+:signal-6 a sstim:StimulationSignal ;
+    rdfs:label "1 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 1.0 ;
+    sstim:hzMin 1.0 .
+
+:signal-7 a sstim:StimulationSignal ;
+    rdfs:label "1 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 1.0 ;
+    sstim:hzMin 1.0 .
+
+:signal-8 a sstim:StimulationSignal ;
+    rdfs:label "1 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 1.0 ;
+    sstim:hzMin 1.0 .
+

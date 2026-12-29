@@ -1,0 +1,90 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sstim: <https://w3id.org/sstim#> .
+@prefix sstim-ex: <https://w3id.org/sstim/exposure#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/studies/oddball/builder/deviant/stimulus> a sstim:StimulusSpecification ;
+    rdfs:label "Builder deviant" ;
+    dcterms:description "Mono sine tone with 0.01 s cosine ramps at both ends, sample rate 48000 Hz and digital amplitude 0.8." ;
+    sstim:hasSignal <https://example.org/studies/oddball/builder/deviant/signal-1> ;
+    sstim:hasStimulusChannel <https://example.org/studies/oddball/builder/deviant/channel-1> ;
+    sstim:stimulusRegime "determinate" .
+
+<https://example.org/studies/oddball/builder/standard/stimulus> a sstim:StimulusSpecification ;
+    rdfs:label "Builder standard" ;
+    dcterms:description "Mono sine tone with 0.01 s cosine ramps at both ends, sample rate 48000 Hz and digital amplitude 0.8." ;
+    sstim:hasSignal <https://example.org/studies/oddball/builder/standard/signal-1> ;
+    sstim:hasStimulusChannel <https://example.org/studies/oddball/builder/standard/channel-1> ;
+    sstim:stimulusRegime "determinate" .
+
+<https://example.org/studies/oddball/coder/deviant/stimulus> a sstim:StimulusSpecification ;
+    rdfs:label "Coder deviant" ;
+    dcterms:description "Mono sine tone with 0.05 s cosine ramps at both ends, sample rate 48000 Hz and digital amplitude 0.8." ;
+    sstim:hasSignal <https://example.org/studies/oddball/coder/deviant/signal-1> ;
+    sstim:hasStimulusChannel <https://example.org/studies/oddball/coder/deviant/channel-1> ;
+    sstim:stimulusRegime "determinate" .
+
+<https://example.org/studies/oddball/coder/standard/stimulus> a sstim:StimulusSpecification ;
+    rdfs:label "Coder standard" ;
+    dcterms:description "Mono sine tone with 0.05 s cosine ramps at both ends, sample rate 48000 Hz and digital amplitude 0.8." ;
+    sstim:hasSignal <https://example.org/studies/oddball/coder/standard/signal-1> ;
+    sstim:hasStimulusChannel <https://example.org/studies/oddball/coder/standard/channel-1> ;
+    sstim:stimulusRegime "determinate" .
+
+<https://example.org/studies/oddball/builder/deviant/channel-1> a sstim-ex:StimulusChannel ;
+    rdfs:label "Mono" ;
+    sstim:channelDurationSeconds 0.4 ;
+    sstim:hasSignalRendering <https://example.org/studies/oddball/builder/deviant/rendering-1> .
+
+<https://example.org/studies/oddball/builder/deviant/rendering-1> a sstim:SignalRendering ;
+    rdfs:label "Mono: 1200 Hz signal" ;
+    sstim:rendersSignal <https://example.org/studies/oddball/builder/deviant/signal-1> .
+
+<https://example.org/studies/oddball/builder/standard/channel-1> a sstim-ex:StimulusChannel ;
+    rdfs:label "Mono" ;
+    sstim:channelDurationSeconds 0.4 ;
+    sstim:hasSignalRendering <https://example.org/studies/oddball/builder/standard/rendering-1> .
+
+<https://example.org/studies/oddball/builder/standard/rendering-1> a sstim:SignalRendering ;
+    rdfs:label "Mono: 1000 Hz signal" ;
+    sstim:rendersSignal <https://example.org/studies/oddball/builder/standard/signal-1> .
+
+<https://example.org/studies/oddball/coder/deviant/channel-1> a sstim-ex:StimulusChannel ;
+    rdfs:label "Mono" ;
+    sstim:channelDurationSeconds 0.4 ;
+    sstim:hasSignalRendering <https://example.org/studies/oddball/coder/deviant/rendering-1> .
+
+<https://example.org/studies/oddball/coder/deviant/rendering-1> a sstim:SignalRendering ;
+    rdfs:label "Mono: 1200 Hz signal" ;
+    sstim:rendersSignal <https://example.org/studies/oddball/coder/deviant/signal-1> .
+
+<https://example.org/studies/oddball/coder/standard/channel-1> a sstim-ex:StimulusChannel ;
+    rdfs:label "Mono" ;
+    sstim:channelDurationSeconds 0.4 ;
+    sstim:hasSignalRendering <https://example.org/studies/oddball/coder/standard/rendering-1> .
+
+<https://example.org/studies/oddball/coder/standard/rendering-1> a sstim:SignalRendering ;
+    rdfs:label "Mono: 1000 Hz signal" ;
+    sstim:rendersSignal <https://example.org/studies/oddball/coder/standard/signal-1> .
+
+<https://example.org/studies/oddball/builder/deviant/signal-1> a sstim:StimulationSignal ;
+    rdfs:label "1200 Hz signal" ;
+    sstim:hzMax 1200.0 ;
+    sstim:hzMin 1200.0 .
+
+<https://example.org/studies/oddball/builder/standard/signal-1> a sstim:StimulationSignal ;
+    rdfs:label "1000 Hz signal" ;
+    sstim:hzMax 1000.0 ;
+    sstim:hzMin 1000.0 .
+
+<https://example.org/studies/oddball/coder/deviant/signal-1> a sstim:StimulationSignal ;
+    rdfs:label "1200 Hz signal" ;
+    sstim:hzMax 1200.0 ;
+    sstim:hzMin 1200.0 .
+
+<https://example.org/studies/oddball/coder/standard/signal-1> a sstim:StimulationSignal ;
+    rdfs:label "1000 Hz signal" ;
+    sstim:hzMax 1000.0 ;
+    sstim:hzMin 1000.0 .
+

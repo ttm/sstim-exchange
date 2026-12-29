@@ -1,0 +1,35 @@
+@prefix : <https://example.org/stimuli/alpha-iso/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sstim: <https://w3id.org/sstim#> .
+@prefix sstim-ex: <https://w3id.org/sstim/exposure#> .
+@prefix sstim-v: <https://w3id.org/sstim/vocab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:stimulus a sstim:StimulusSpecification ;
+    rdfs:label "iso pulse @ 10.0 Hz" ;
+    sstim:hasSignal :signal-1 ;
+    sstim:hasStimulusChannel :channel-1 ;
+    sstim:stimulusRegime "determinate" .
+
+:channel-1 a sstim-ex:StimulusChannel ;
+    rdfs:label "Identical pulses in both ears" ;
+    sstim:channelDurationSeconds 600.0 ;
+    sstim:hasSignalRendering :rendering-1 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumAirConductedSound ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEars ;
+    sstim-ex:perceivedModality sstim-ex:modalityAuditory .
+
+:rendering-1 a sstim:SignalRendering ;
+    rdfs:label "Identical pulses in both ears: amplitude-modulation onto amplitude" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismAmplitudeModulation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:renderingCarrierHz 216.0 ;
+    sstim:rendersOntoParameter sstim-v:paramAmplitude ;
+    sstim:rendersSignal :signal-1 .
+
+:signal-1 a sstim:StimulationSignal ;
+    rdfs:label "10 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 10.0 ;
+    sstim:hzMin 10.0 .
+

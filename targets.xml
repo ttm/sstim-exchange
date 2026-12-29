@@ -1,0 +1,8 @@
+<ArrayOfFlicker>
+  <Flicker>
+    <Name>first</Name><Frequency>12.6</Frequency><Phase>90</Phase><Type>Sine</Type>
+  </Flicker>
+  <Flicker>
+    <Name>second</Name><Frequency>8.2</Frequency><Phase>-45</Phase><Type>Sine</Type>
+  </Flicker>
+</ArrayOfFlicker>

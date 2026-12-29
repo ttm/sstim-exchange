@@ -1,0 +1,16 @@
+PREFIX sstim: <https://w3id.org/sstim#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?channel ?carrierHz ?mechanism WHERE {
+  ?spec a sstim:StimulusSpecification ;
+        sstim:hasStimulusChannel ?c .
+  ?c rdfs:label ?channel ;
+     sstim:hasSignalRendering ?rendering .
+  ?rendering sstim:rendersSignal ?signal ;
+             sstim:renderingCarrierHz ?carrierHz .
+  ?signal sstim:hzMin ?low ;
+          sstim:hzMax ?high .
+  FILTER(?low = 10 && ?high = 10)
+  OPTIONAL { ?rendering sstim:hasRenderingMechanism ?mechanism }
+}
+ORDER BY ?carrierHz

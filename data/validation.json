@@ -1,0 +1,87 @@
+{
+  "sstim_client": "0.5.1",
+  "release": "0.22.0",
+  "manifest_sha256": "a26ae1aa2ef8f7b54507299e01808be9d71a7d7546d392b72851b5cf7f3ead77",
+  "files": [
+    {
+      "file": "slab-am.ttl",
+      "profile": "core",
+      "stimuli": 1,
+      "channels": 1,
+      "triples": 17,
+      "sha256": "35c163fb240afca929860a58be94c466b7874ee6d0e7d68bbbf8bbe0a18d3177",
+      "shacl": true,
+      "validated": true
+    },
+    {
+      "file": "oddball-tones.ttl",
+      "profile": "core",
+      "stimuli": 4,
+      "channels": 4,
+      "triples": 68,
+      "sha256": "e4bd12642ccc992f1ccbc547a28fc109e79ee5c00f0400bf9baaac4e164d44cf",
+      "shacl": true,
+      "validated": true
+    },
+    {
+      "file": "mixer-binaural.ttl",
+      "profile": "full",
+      "stimuli": 1,
+      "channels": 2,
+      "triples": 39,
+      "sha256": "be7d750f3bc5d37c8893df75246cc2f148a3d34bc5ca3ff4dfe5c0623ac09d52",
+      "shacl": true,
+      "validated": true
+    },
+    {
+      "file": "mixer-pulses.ttl",
+      "profile": "full",
+      "stimuli": 1,
+      "channels": 1,
+      "triples": 24,
+      "sha256": "64667dd1d54ad7bec820fdd77ae2acbaf2b12c2572f66fd6fd0e78ae0c190ccd",
+      "shacl": true,
+      "validated": true
+    },
+    {
+      "file": "mixer-iso.ttl",
+      "profile": "full",
+      "stimuli": 1,
+      "channels": 1,
+      "triples": 24,
+      "sha256": "3cbfd1cb937f8af82e6080302841d30562317bc5ff199ae51166011d56017989",
+      "shacl": true,
+      "validated": true
+    },
+    {
+      "file": "flickers-layout.ttl",
+      "profile": "full",
+      "stimuli": 1,
+      "channels": 8,
+      "triples": 164,
+      "sha256": "0cea8b745f28cad2fbf266f233260f02fa098c3bd29da80ba96426bb81fa4ce6",
+      "shacl": true,
+      "validated": true
+    },
+    {
+      "file": "two-targets.ttl",
+      "profile": "full",
+      "stimuli": 1,
+      "channels": 2,
+      "triples": 44,
+      "sha256": "04af7491c491f2d93a090e7c7967d9be1bba61bec9951a575c8cfb167341c2b6",
+      "shacl": true,
+      "validated": true
+    },
+    {
+      "file": "brainstim-grid.ttl",
+      "profile": "full",
+      "stimuli": 1,
+      "channels": 20,
+      "triples": 423,
+      "sha256": "f1b23695967305a3f13955c46beec00b9e88a455da7a7f5ec26d174632bbbbd4",
+      "shacl": true,
+      "validated": true
+    }
+  ]
+}

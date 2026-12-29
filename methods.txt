@@ -1,0 +1,1 @@
+Synthetic methods example. A loudspeaker presented a 500 Hz carrier modulated at 10 Hz for 500 ms.

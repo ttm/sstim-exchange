@@ -1,0 +1,491 @@
+@prefix : <https://example.org/grid/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sstim: <https://w3id.org/sstim#> .
+@prefix sstim-ex: <https://w3id.org/sstim/exposure#> .
+@prefix sstim-v: <https://w3id.org/sstim/vocab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:stimulus a sstim:StimulusSpecification ;
+    rdfs:label "BrainStim SSVEP targets" ;
+    sstim:hasSignal :signal-1,
+        :signal-10,
+        :signal-11,
+        :signal-12,
+        :signal-13,
+        :signal-14,
+        :signal-15,
+        :signal-16,
+        :signal-17,
+        :signal-18,
+        :signal-19,
+        :signal-2,
+        :signal-20,
+        :signal-3,
+        :signal-4,
+        :signal-5,
+        :signal-6,
+        :signal-7,
+        :signal-8,
+        :signal-9 ;
+    sstim:hasStimulusChannel :channel-1,
+        :channel-10,
+        :channel-11,
+        :channel-12,
+        :channel-13,
+        :channel-14,
+        :channel-15,
+        :channel-16,
+        :channel-17,
+        :channel-18,
+        :channel-19,
+        :channel-2,
+        :channel-20,
+        :channel-3,
+        :channel-4,
+        :channel-5,
+        :channel-6,
+        :channel-7,
+        :channel-8,
+        :channel-9 ;
+    sstim:stimulusRegime "determinate" .
+
+:channel-1 a sstim-ex:StimulusChannel ;
+    rdfs:label "1" ;
+    sstim:channelDurationSeconds 2.0 ;
+    sstim:hasSignalRendering :rendering-1 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.0 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-10 a sstim-ex:StimulusChannel ;
+    rdfs:label "10" ;
+    sstim:channelDurationSeconds 2.0 ;
+    sstim:hasSignalRendering :rendering-10 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.575 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-11 a sstim-ex:StimulusChannel ;
+    rdfs:label "11" ;
+    sstim:channelDurationSeconds 2.0 ;
+    sstim:hasSignalRendering :rendering-11 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.75 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-12 a sstim-ex:StimulusChannel ;
+    rdfs:label "12" ;
+    sstim:channelDurationSeconds 2.0 ;
+    sstim:hasSignalRendering :rendering-12 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.9249999999999998 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-13 a sstim-ex:StimulusChannel ;
+    rdfs:label "13" ;
+    sstim:channelDurationSeconds 2.0 ;
+    sstim:hasSignalRendering :rendering-13 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.09999999999999964 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-14 a sstim-ex:StimulusChannel ;
+    rdfs:label "14" ;
+    sstim:channelDurationSeconds 2.0 ;
+    sstim:hasSignalRendering :rendering-14 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.2749999999999999 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-15 a sstim-ex:StimulusChannel ;
+    rdfs:label "15" ;
+    sstim:channelDurationSeconds 2.0 ;
+    sstim:hasSignalRendering :rendering-15 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.44999999999999973 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-16 a sstim-ex:StimulusChannel ;
+    rdfs:label "16" ;
+    sstim:channelDurationSeconds 2.0 ;
+    sstim:hasSignalRendering :rendering-16 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.625 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-17 a sstim-ex:StimulusChannel ;
+    rdfs:label "17" ;
+    sstim:channelDurationSeconds 2.0 ;
+    sstim:hasSignalRendering :rendering-17 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.7999999999999998 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-18 a sstim-ex:StimulusChannel ;
+    rdfs:label "18" ;
+    sstim:channelDurationSeconds 2.0 ;
+    sstim:hasSignalRendering :rendering-18 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.9749999999999996 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-19 a sstim-ex:StimulusChannel ;
+    rdfs:label "19" ;
+    sstim:channelDurationSeconds 2.0 ;
+    sstim:hasSignalRendering :rendering-19 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.1499999999999999 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-2 a sstim-ex:StimulusChannel ;
+    rdfs:label "2" ;
+    sstim:channelDurationSeconds 2.0 ;
+    sstim:hasSignalRendering :rendering-2 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.175 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-20 a sstim-ex:StimulusChannel ;
+    rdfs:label "20" ;
+    sstim:channelDurationSeconds 2.0 ;
+    sstim:hasSignalRendering :rendering-20 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.32499999999999973 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-3 a sstim-ex:StimulusChannel ;
+    rdfs:label "3" ;
+    sstim:channelDurationSeconds 2.0 ;
+    sstim:hasSignalRendering :rendering-3 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.35 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-4 a sstim-ex:StimulusChannel ;
+    rdfs:label "4" ;
+    sstim:channelDurationSeconds 2.0 ;
+    sstim:hasSignalRendering :rendering-4 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.5249999999999999 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-5 a sstim-ex:StimulusChannel ;
+    rdfs:label "5" ;
+    sstim:channelDurationSeconds 2.0 ;
+    sstim:hasSignalRendering :rendering-5 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.7 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-6 a sstim-ex:StimulusChannel ;
+    rdfs:label "6" ;
+    sstim:channelDurationSeconds 2.0 ;
+    sstim:hasSignalRendering :rendering-6 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.875 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-7 a sstim-ex:StimulusChannel ;
+    rdfs:label "7" ;
+    sstim:channelDurationSeconds 2.0 ;
+    sstim:hasSignalRendering :rendering-7 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.04999999999999982 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-8 a sstim-ex:StimulusChannel ;
+    rdfs:label "8" ;
+    sstim:channelDurationSeconds 2.0 ;
+    sstim:hasSignalRendering :rendering-8 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.22499999999999987 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:channel-9 a sstim-ex:StimulusChannel ;
+    rdfs:label "9" ;
+    sstim:channelDurationSeconds 2.0 ;
+    sstim:hasSignalRendering :rendering-9 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:hasInitialPhase 0.3999999999999999 ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:rendering-1 a sstim:SignalRendering ;
+    rdfs:label "1: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-1 .
+
+:rendering-10 a sstim:SignalRendering ;
+    rdfs:label "10: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-10 .
+
+:rendering-11 a sstim:SignalRendering ;
+    rdfs:label "11: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-11 .
+
+:rendering-12 a sstim:SignalRendering ;
+    rdfs:label "12: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-12 .
+
+:rendering-13 a sstim:SignalRendering ;
+    rdfs:label "13: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-13 .
+
+:rendering-14 a sstim:SignalRendering ;
+    rdfs:label "14: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-14 .
+
+:rendering-15 a sstim:SignalRendering ;
+    rdfs:label "15: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-15 .
+
+:rendering-16 a sstim:SignalRendering ;
+    rdfs:label "16: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-16 .
+
+:rendering-17 a sstim:SignalRendering ;
+    rdfs:label "17: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-17 .
+
+:rendering-18 a sstim:SignalRendering ;
+    rdfs:label "18: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-18 .
+
+:rendering-19 a sstim:SignalRendering ;
+    rdfs:label "19: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-19 .
+
+:rendering-2 a sstim:SignalRendering ;
+    rdfs:label "2: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-2 .
+
+:rendering-20 a sstim:SignalRendering ;
+    rdfs:label "20: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-20 .
+
+:rendering-3 a sstim:SignalRendering ;
+    rdfs:label "3: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-3 .
+
+:rendering-4 a sstim:SignalRendering ;
+    rdfs:label "4: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-4 .
+
+:rendering-5 a sstim:SignalRendering ;
+    rdfs:label "5: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-5 .
+
+:rendering-6 a sstim:SignalRendering ;
+    rdfs:label "6: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-6 .
+
+:rendering-7 a sstim:SignalRendering ;
+    rdfs:label "7: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-7 .
+
+:rendering-8 a sstim:SignalRendering ;
+    rdfs:label "8: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-8 .
+
+:rendering-9 a sstim:SignalRendering ;
+    rdfs:label "9: direct-presentation onto luminance" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:rendersSignal :signal-9 .
+
+:signal-1 a sstim:StimulationSignal ;
+    rdfs:label "8 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 8.0 ;
+    sstim:hzMin 8.0 .
+
+:signal-10 a sstim:StimulationSignal ;
+    rdfs:label "11.6 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 11.6 ;
+    sstim:hzMin 11.6 .
+
+:signal-11 a sstim:StimulationSignal ;
+    rdfs:label "12 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 12.0 ;
+    sstim:hzMin 12.0 .
+
+:signal-12 a sstim:StimulationSignal ;
+    rdfs:label "12.4 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 12.4 ;
+    sstim:hzMin 12.4 .
+
+:signal-13 a sstim:StimulationSignal ;
+    rdfs:label "12.8 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 12.8 ;
+    sstim:hzMin 12.8 .
+
+:signal-14 a sstim:StimulationSignal ;
+    rdfs:label "13.2 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 13.2 ;
+    sstim:hzMin 13.2 .
+
+:signal-15 a sstim:StimulationSignal ;
+    rdfs:label "13.600000000000001 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 13.6 ;
+    sstim:hzMin 13.6 .
+
+:signal-16 a sstim:StimulationSignal ;
+    rdfs:label "14 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 14.0 ;
+    sstim:hzMin 14.0 .
+
+:signal-17 a sstim:StimulationSignal ;
+    rdfs:label "14.4 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 14.4 ;
+    sstim:hzMin 14.4 .
+
+:signal-18 a sstim:StimulationSignal ;
+    rdfs:label "14.8 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 14.8 ;
+    sstim:hzMin 14.8 .
+
+:signal-19 a sstim:StimulationSignal ;
+    rdfs:label "15.2 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 15.2 ;
+    sstim:hzMin 15.2 .
+
+:signal-2 a sstim:StimulationSignal ;
+    rdfs:label "8.4 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 8.4 ;
+    sstim:hzMin 8.4 .
+
+:signal-20 a sstim:StimulationSignal ;
+    rdfs:label "15.600000000000001 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 15.6 ;
+    sstim:hzMin 15.6 .
+
+:signal-3 a sstim:StimulationSignal ;
+    rdfs:label "8.8 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 8.8 ;
+    sstim:hzMin 8.8 .
+
+:signal-4 a sstim:StimulationSignal ;
+    rdfs:label "9.2 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 9.2 ;
+    sstim:hzMin 9.2 .
+
+:signal-5 a sstim:StimulationSignal ;
+    rdfs:label "9.6 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 9.6 ;
+    sstim:hzMin 9.6 .
+
+:signal-6 a sstim:StimulationSignal ;
+    rdfs:label "10 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 10.0 ;
+    sstim:hzMin 10.0 .
+
+:signal-7 a sstim:StimulationSignal ;
+    rdfs:label "10.4 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 10.4 ;
+    sstim:hzMin 10.4 .
+
+:signal-8 a sstim:StimulationSignal ;
+    rdfs:label "10.8 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 10.8 ;
+    sstim:hzMin 10.8 .
+
+:signal-9 a sstim:StimulationSignal ;
+    rdfs:label "11.2 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 11.2 ;
+    sstim:hzMin 11.2 .
+

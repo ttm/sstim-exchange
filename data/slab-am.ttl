@@ -1,0 +1,27 @@
+@prefix : <https://example.org/stimuli/am/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sstim: <https://w3id.org/sstim#> .
+@prefix sstim-ex: <https://w3id.org/sstim/exposure#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:stimulus a sstim:StimulusSpecification ;
+    rdfs:label "AM tone" ;
+    sstim:hasSignal :signal-1 ;
+    sstim:hasStimulusChannel :channel-1 ;
+    sstim:stimulusRegime "determinate" .
+
+:channel-1 a sstim-ex:StimulusChannel ;
+    rdfs:label "Mono" ;
+    sstim:channelDurationSeconds 0.5 ;
+    sstim:hasSignalRendering :rendering-1 .
+
+:rendering-1 a sstim:SignalRendering ;
+    rdfs:label "Mono: 10 Hz signal on a 500 Hz carrier" ;
+    sstim:renderingCarrierHz 500.0 ;
+    sstim:rendersSignal :signal-1 .
+
+:signal-1 a sstim:StimulationSignal ;
+    rdfs:label "10 Hz signal" ;
+    sstim:hzMax 10.0 ;
+    sstim:hzMin 10.0 .
+

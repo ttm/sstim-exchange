@@ -1,0 +1,6 @@
+{
+  "source": "https://example.org/studies/demo#methods",
+  "rate": "10 Hz",
+  "carrier": "500 Hz",
+  "duration": "500 ms"
+}

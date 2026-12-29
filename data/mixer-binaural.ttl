@@ -1,0 +1,52 @@
+@prefix : <https://example.org/stimuli/alpha/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sstim: <https://w3id.org/sstim#> .
+@prefix sstim-ex: <https://w3id.org/sstim/exposure#> .
+@prefix sstim-v: <https://w3id.org/sstim/vocab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:stimulus a sstim:StimulusSpecification ;
+    rdfs:label "binaural beat @ 10.0 Hz" ;
+    sstim:hasSignal :signal-1 ;
+    sstim:hasStimulusChannel :channel-1,
+        :channel-2 ;
+    sstim:stimulusRegime "determinate" .
+
+:channel-1 a sstim-ex:StimulusChannel ;
+    rdfs:label "Left ear" ;
+    sstim:channelDurationSeconds 600.0 ;
+    sstim:hasSignalRendering :rendering-1 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumAirConductedSound ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEarLeft ;
+    sstim-ex:perceivedModality sstim-ex:modalityAuditory .
+
+:channel-2 a sstim-ex:StimulusChannel ;
+    rdfs:label "Right ear" ;
+    sstim:channelDurationSeconds 600.0 ;
+    sstim:hasSignalRendering :rendering-2 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumAirConductedSound ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEarRight ;
+    sstim-ex:perceivedModality sstim-ex:modalityAuditory .
+
+:rendering-1 a sstim:SignalRendering ;
+    rdfs:label "Left ear: binaural-beat onto frequency" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismBinauralBeat ;
+    sstim:hasRenderingPresence sstim-v:presencePerceptual ;
+    sstim:renderingCarrierHz 211.0 ;
+    sstim:rendersOntoParameter sstim-v:paramFrequency ;
+    sstim:rendersSignal :signal-1 .
+
+:rendering-2 a sstim:SignalRendering ;
+    rdfs:label "Right ear: binaural-beat onto frequency" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismBinauralBeat ;
+    sstim:hasRenderingPresence sstim-v:presencePerceptual ;
+    sstim:renderingCarrierHz 221.0 ;
+    sstim:rendersOntoParameter sstim-v:paramFrequency ;
+    sstim:rendersSignal :signal-1 .
+
+:signal-1 a sstim:StimulationSignal ;
+    rdfs:label "10 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 10.0 ;
+    sstim:hzMin 10.0 .
+
