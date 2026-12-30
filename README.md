@@ -42,6 +42,7 @@ Geometry, calibrated luminance, monitor refresh, trial scheduling, measured disp
 
 ## Explore more data
 
+* [Export a Farfield session](adapters/farfield/) as SSTIM without rendering audio. See how a split tremolo leaves one ear steady while the other carries a 5 Hz modulation.
 * [Eight downloadable Turtle examples](data/) contain 11 stimulus descriptions and 39 channels from five proposed integrations. Run [a local query](data/compare-10-hz.rq) to see how 10 Hz can describe different things.
 * [Three workflows for research assistants](WORKFLOWS.md) cover method extraction with source checks, comparison across publications and questions for replication.
 * [A short technical report](REPORT.md) describes the test design, failure cases and limitations. [Report an independent replication or mismatch](https://github.com/ttm/sstim-exchange/issues/new?template=replication.md) with the tool, version, settings and observed values. Please use synthetic inputs with public provenance.

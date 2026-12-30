@@ -1,0 +1,60 @@
+@prefix : <https://example.org/plan/a/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sstim: <https://w3id.org/sstim#> .
+@prefix sstim-ex: <https://w3id.org/sstim/exposure#> .
+@prefix sstim-v: <https://w3id.org/sstim/vocab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:stimulus a sstim:StimulusSpecification ;
+    rdfs:label "A steady left tone and a modulated right tone" ;
+    dct:description "Farfield session 'split-tremolo', fidelity original. Nominal fundamentals, binaural differences, amplitude modulation and noise bands. Layer times, varying carriers, depths and gate settings appear in labels. Omits levels, harmonics, monaural interactions, fades, noise filtering and movement." ;
+    sstim:hasSignal :signal-1,
+        :signal-2 ;
+    sstim:hasStimulusChannel :channel-1,
+        :channel-2 ;
+    sstim:stimulusRegime "determinate" .
+
+:channel-1 a sstim-ex:StimulusChannel ;
+    rdfs:label "tone, 0 to 4 s, 300 Hz tone (left ear)" ;
+    sstim:channelDurationSeconds 4.0 ;
+    sstim:hasSignalRendering :rendering-1 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumAirConductedSound ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEarLeft ;
+    sstim-ex:perceivedModality sstim-ex:modalityAuditory .
+
+:channel-2 a sstim-ex:StimulusChannel ;
+    rdfs:label "tone, 0 to 4 s, 300 Hz tone, 5 Hz tremolo, depth 0.5 (right ear)" ;
+    sstim:channelDurationSeconds 4.0 ;
+    sstim:hasSignalRendering :rendering-2 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumAirConductedSound ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEarRight ;
+    sstim-ex:perceivedModality sstim-ex:modalityAuditory .
+
+:rendering-1 a sstim:SignalRendering ;
+    rdfs:label "tone, 0 to 4 s, 300 Hz tone (left ear): direct-presentation onto amplitude" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramAmplitude ;
+    sstim:rendersSignal :signal-1 .
+
+:rendering-2 a sstim:SignalRendering ;
+    rdfs:label "tone, 0 to 4 s, 300 Hz tone, 5 Hz tremolo, depth 0.5 (right ear): amplitude-modulation onto amplitude" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismAmplitudeModulation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:renderingCarrierHz 300.0 ;
+    sstim:rendersOntoParameter sstim-v:paramAmplitude ;
+    sstim:rendersSignal :signal-2 .
+
+:signal-1 a sstim:StimulationSignal ;
+    rdfs:label "300 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 300.0 ;
+    sstim:hzMin 300.0 .
+
+:signal-2 a sstim:StimulationSignal ;
+    rdfs:label "5 Hz sine" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 5.0 ;
+    sstim:hzMin 5.0 .
+

@@ -1,0 +1,13 @@
+name: split-tremolo
+title: A steady left tone and a modulated right tone
+fidelity: original
+segments:
+  - duration: 4
+    groups:
+      - name: tone
+        pairs: [{mono: 300.0}]
+        gate: {rate_hz: 10.0, depth: 0.0, duty: 0.5}
+        tremolo:
+          left: {rate_hz: 3.0, depth: 0.0}
+          right: {rate_hz: 5.0, depth: 0.5}
+emerge: false
