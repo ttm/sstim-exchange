@@ -40,6 +40,10 @@ SSTIM Full 0.22.0 passed on export and import.
 
 Geometry, calibrated luminance, monitor refresh, trial scheduling, measured display timing and participant responses lie outside this test. The complete XML and experiment logs remain essential. The two rows above and the numbered steps also serve as a text version of the silent video.
 
+## Add a topic to your guide or code example
+
+The [SSTIM topic builder](https://ttm.github.io/sstim-exchange/topics/) creates a Schema.org field or a complete JSON-LD script. Choose from 39 techniques, check your markup in the browser and compare two topic fields published by audiojs. [See the source and tests](docs/topics/).
+
 ## Explore more data
 
 * [Export a Farfield session](adapters/farfield/) as SSTIM without rendering audio. See how a split tremolo leaves one ear steady while the other carries a 5 Hz modulation.

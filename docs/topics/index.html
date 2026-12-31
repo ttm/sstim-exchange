@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Tag a page with a sensory technique | SSTIM Exchange</title>
+  <meta name="description" content="Choose a sensory technique, copy its Schema.org JSON-LD and check the topic on your page. Works locally with 39 techniques from SSTIM 0.22.0.">
+  <link rel="canonical" href="https://ttm.github.io/sstim-exchange/topics/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2232%22%20viewBox%3D%220%200%2042%2032%22%20fill%3D%22none%22%20stroke%3D%22%235f5dfa%22%20stroke-width%3D%223.3%22%20stroke-linecap%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M2%2014v4m6-10v16m6-21v26m6-20v14m6-17v20m6-16v12m6-8v4%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="terms.js"></script>
+  <script defer src="topic.js"></script>
+  <script defer src="builder.js"></script>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main">
+  <a class="brand" href="../"><svg width="37" height="32" viewBox="0 0 42 32" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" aria-hidden="true"><path d="M2 14v4m6-10v16m6-21v26m6-20v14m6-17v20m6-16v12m6-8v4"/></svg>SSTIM <span>Exchange</span></a>
+  <a href="https://w3c-cg.github.io/sstim/ecosystem/discovery/">See a working search ↗</a>
+</nav></header>
+<main class="wrap">
+  <section class="intro">
+    <div class="label">Topic builder &nbsp; / &nbsp; SSTIM 0.22.0</div>
+    <h1>Make your guide <em>easier to find.</em></h1>
+    <p>Choose the sensory technique your page covers. Copy its identifier so search tools and AI assistants can connect your guide to code examples, even when the titles differ.</p>
+  </section>
+  <noscript>Enable JavaScript to build or check a topic. You can also <a href="https://w3c-cg.github.io/sstim/ecosystem/discovery/">inspect the query and download example records</a>.</noscript>
+
+  <div class="builder">
+    <section class="choose">
+      <h2><span>1</span> Choose a technique</h2>
+      <label for="technique">Sensory technique</label>
+      <select id="technique"></select>
+      <div class="definition">
+        <p id="description"></p>
+        <a id="source" target="_blank" rel="noreferrer">Read the release record ↗</a>
+      </div>
+      <details class="assistant">
+        <summary>Check this with an AI assistant</summary>
+        <p>Give an assistant connected to SSTIM Reference the JSON-LD from your page and this question.</p>
+        <blockquote>Which technique does the page identify? Look up the exact identifier in SSTIM 0.22.0, link its release record and explain how the stimulus is delivered. If the identifier is missing, say so.</blockquote>
+      </details>
+      <p class="hint">A topic tag says what the page describes. It makes no claim about performance or effects.</p>
+    </section>
+    <section class="build">
+      <h2><span>2</span> Copy the markup</h2>
+      <fieldset class="switch"><legend class="sr">What does your page need?</legend>
+        <label><input type="radio" name="mode" value="field" checked>Existing JSON-LD</label>
+        <label><input type="radio" name="mode" value="page">New script tag</label>
+      </fieldset>
+      <div id="details" hidden>
+        <label for="type">Page type</label>
+        <select id="type">
+          <option value="Article">Article or guide</option>
+          <option value="SoftwareSourceCode">Source code example</option>
+          <option value="WebPage">Other web page</option>
+        </select>
+        <label for="title">Page title</label>
+        <input id="title" type="text" placeholder="How to compare two tones" autocomplete="off">
+        <label for="url">Page URL</label>
+        <input id="url" type="url" placeholder="https://example.org/tones" autocomplete="off" spellcheck="false">
+      </div>
+      <p id="help"></p>
+      <div class="preview">
+        <div class="tools"><span id="format"></span><button id="copy" type="button" disabled>Copy</button></div>
+        <pre><code id="result"></code></pre>
+      </div>
+      <div class="feedback" aria-live="polite" id="feedback"></div>
+    </section>
+  </div>
+
+  <section class="check" id="check">
+    <div>
+      <h2><span>3</span> Check your topic</h2>
+      <p>Paste the JSON-LD from your page to see whether its <code>about</code> field contains the exact identifier you chose. Your text stays in this tab.</p>
+      <p class="hint">Try a shortcut first</p>
+      <div class="actions">
+        <button id="use" type="button">Use my markup</button>
+        <button id="example" type="button">Try a different topic</button>
+      </div>
+    </div>
+    <div>
+      <label for="input">Topic field, Schema.org object or JSON-LD script</label>
+      <textarea id="input" rows="6" spellcheck="false" autocomplete="off" placeholder="Paste your markup here"></textarea>
+      <div id="report" role="status" aria-atomic="true"></div>
+      <details>
+        <summary>What does this check cover?</summary>
+        <p>It compares <code>about.@id</code> with your selection. It accepts a field fragment or one object using the standard Schema.org context, including an array of topics. It does not visit your page, expand custom contexts, handle graphs or validate the full document. Verify that the topic fits your content.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="proof">
+    <div>
+      <div class="label">In use</div>
+      <h2>Two examples, two kinds of beat</h2>
+      <p>The <a href="https://github.com/audiojs/web-audio-api/pull/106">audiojs project</a> uses two SSTIM identifiers to tell its examples apart. The source links let readers check the distinction.</p>
+    </div>
+    <div class="cases">
+      <article><a href="https://audiojs.dev/web-audio-api/examples/binaural-beats/">Binaural beats ↗</a>
+        <p>One tone goes to each ear.</p><button id="binaural">Check this topic</button>
+      </article>
+      <article><a href="https://audiojs.dev/web-audio-api/examples/beating/">Beating ↗</a>
+        <p>Both tones mix in one signal.</p><button id="monaural">Check this topic</button>
+      </article>
+    </div>
+    <p class="hint">Each button checks the published topic field from 31 December 2026 against your selection. A catalog can use this identifier to find a page. An assistant can look it up in SSTIM Reference and cite the definition. Indexing and recommendations depend on the receiving tool.</p>
+  </section>
+  <aside class="services">
+    <div class="label">Independent paid integration</div>
+    <h2>Need this across a product catalog?</h2>
+    <p>Start with one question your customers ask. Renato Fabbri can map the relevant specifications to source documents, implement the export and test whether an AI assistant can cite the right product version.</p>
+    <a href="../product/#services">Explore paid integration services →</a>
+  </aside>
+</main>
+<footer><div class="wrap">
+  <p>Technique labels and definitions from <a href="https://w3c-cg.github.io/sstim/api/v1/releases/0.22.0/index.json">SSTIM 0.22.0</a> by Renato Fabbri, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Selected and reordered for this tool.</p>
+  <p>Independent project by the SSTIM maintainer. <a href="https://github.com/ttm/sstim-exchange/tree/main/docs/topics">Source and tests</a> · <a href="https://opencollective.com/sstim-open-sensory-stimulation">Support SSTIM</a></p>
+</div></footer>
+</body>
+</html>
