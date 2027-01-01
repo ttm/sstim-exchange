@@ -13,7 +13,7 @@ There is no 10 Hz pulse. You can compare the ear assignments with other tools us
 
 This [standalone script](export_sstim.py) lives outside Farfield. It uses Farfield’s own session reader, timing calculations and fundamental voices. It reads YAML because the rendered JSON sidecar at the tested revision omits split tremolo settings. It writes metadata offline without rendering sound, changing Farfield’s CLI or adding any dependency to Farfield.
 
-Use Python 3.11+ in a separate environment. Start with a trusted [Farfield checkout at 019fb80](https://github.com/txus/farfield/tree/019fb804f3b274359e13e8cc9ca3b8fcaf9701f3) and run the following from the folder containing this README. Point `FARFIELD_ROOT` to the checkout containing the `farfield/` package and `presets/` directory. Only the metadata modules need to be importable.
+Use Python 3.11+ in a separate environment. Start with a trusted [Farfield checkout at 570a4c0](https://github.com/kybos-science/farfield/tree/570a4c07f47d9ce4d908ab3aff8858ea83ce485f) and run the following from the folder containing this README. Point `FARFIELD_ROOT` to the checkout containing the `farfield/` package and `presets/` directory. Only the metadata modules need to be importable.
 
 ```sh
 python -m pip install sstim==0.5.1 'PyYAML>=6,<7'
@@ -38,7 +38,14 @@ The [tests](test_export.py) read the RDF back by ear, mechanism, rate and carrie
 
 `python test_export.py TestSettings` checks the refusals and needs no Farfield checkout.
 
-The 12 tests in `TestExport` passed on 30 December 2026, with the exporter of that date, Python 3.12, Farfield metadata modules at the revision above, PyYAML 6.0.5 and sstim 0.5.1. Of 19 bundled presets, 12 exported. Three used SAM and four used rotation and placement. The combined graph for the 12 exports passed SSTIM Full 0.22.0 validation. No renderer or playback was involved.
+All 15 tests passed on 1 January 2027 with Python 3.12 and 3.14, PyYAML 6.0.5 and sstim 0.5.1, against the Farfield metadata modules at the revision above and at [019fb80](https://github.com/kybos-science/farfield/tree/019fb804f3b274359e13e8cc9ca3b8fcaf9701f3), the one first tested.
+
+| Farfield | Bundled presets | Exported | Rejected |
+|---|---|---|---|
+| 570a4c0, 31 December 2026 | 30 | 22 | 3 with SAM, 4 with rotation and placement, 1 with rotation |
+| 019fb80 | 19 | 12 | 3 with SAM, 4 with rotation and placement |
+
+The combined graph of each set of exports passed SSTIM Full 0.22.0 validation. No renderer or playback was involved.
 
 To repeat the preset check with a local checkout, run the following in the same environment. Validation may download the public SSTIM rules on first use.
 
@@ -67,7 +74,7 @@ for path in sorted((root / "presets").glob("*.yaml")):
     graph += Graph().parse(data=text, format="turtle")
     exported += 1
 print(exported, "exported,", skipped, "unsupported")
-assert (exported, skipped) == (12, 7)
+assert (exported, skipped) == (22, 8)
 report = sstim.validate(graph, profile="full", version="0.22.0")
 print(report)
 assert report.ok
