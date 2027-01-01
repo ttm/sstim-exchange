@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from dataclasses import fields
 from pathlib import Path
 
 import sstim
@@ -12,6 +13,12 @@ COVERAGE = (
     "Layer times, varying carriers, depths and gate settings appear in labels. "
     "Omits levels, harmonics, monaural interactions, fades, noise filtering and movement."
 )
+# Group settings that are mapped, or that COVERAGE says are left out.
+# Any other setting in use stops the export, including settings Farfield adds later.
+KNOWN_SETTINGS = {
+    "name", "beat", "carrier_base", "pairs", "pairs_spec", "high_ear", "tremolo", "gate",
+    "harmonics", "level_db", "ear_levels_db",
+}
 
 
 def ends(value):
@@ -74,10 +81,11 @@ def export(session, base):
 
 def describe(session, timeline, voices_for, base):
     """Read resolved metadata. The mapping itself needs no renderer or audio engine."""
-    unsupported = [
-        name for name in ("sam", "rotation", "placement")
-        if any(getattr(layer.group, name) is not None for layer in timeline.layers)
-    ]
+    unsupported = sorted({
+        field.name for layer in timeline.layers for field in fields(layer.group)
+        if field.name not in KNOWN_SETTINGS
+        and getattr(layer.group, field.name) != field.default
+    })
     if unsupported:
         raise ValueError("unsupported session features: " + ", ".join(unsupported))
     beds = timeline.pink_layers + timeline.texture_layers

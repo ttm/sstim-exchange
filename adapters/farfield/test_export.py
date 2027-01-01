@@ -3,11 +3,13 @@ import contextlib
 import io
 import tempfile
 import unittest
+from dataclasses import dataclass
 from pathlib import Path
+from types import SimpleNamespace
 
 from rdflib import Graph, Namespace, RDFS
 
-from export_sstim import export, main
+from export_sstim import describe, export, main
 
 S = Namespace("https://w3id.org/sstim#")
 EX = Namespace("https://w3id.org/sstim/exposure#")
@@ -53,6 +55,56 @@ def gate(depth):
 
 def split(left, right):
     return {"left": {"rate_hz": 3, "depth": left}, "right": {"rate_hz": 5, "depth": right}}
+
+
+@dataclass(frozen=True)
+class StandInGroup:
+    """The settings of a Farfield tone group, so these tests run without Farfield."""
+    name: str = "tone"
+    beat: float = 0.0
+    carrier_base: float = 200.0
+    pairs: int = 1
+    harmonics: tuple = (1.0,)
+    level_db: float = 0.0
+    pairs_spec: object = None
+    high_ear: str = "right"
+    tremolo: object = None
+    gate: object = None
+    rotation: object = None
+    placement: object = None
+    fm: object = None
+    sam: object = None
+    ear_levels_db: tuple = (0.0, 0.0)
+    added_later: object = None
+
+
+def described(**settings):
+    group = StandInGroup(pairs_spec=(SimpleNamespace(kind="mono"),), **settings)
+    timeline = SimpleNamespace(
+        layers=[SimpleNamespace(group=group, start_sample=0, n_samples=192000)],
+        pink_layers=[], texture_layers=[], sample_rate=48000,
+    )
+    voice = SimpleNamespace(freq_start=300.0, freq_end=300.0, ear="both", key=(0,))
+    session = SimpleNamespace(name="demo", title="Demo", fidelity="original")
+    return list(rows(describe(session, timeline, lambda _: [voice], BASE)))
+
+
+class TestSettings(unittest.TestCase):
+    def test_every_setting_the_exporter_cannot_describe_is_refused(self):
+        for name in ("fm", "placement", "rotation", "sam", "added_later"):
+            with self.subTest(name=name), self.assertRaisesRegex(
+                ValueError, f"^unsupported session features: {name}$"
+            ):
+                described(**{name: object()})
+
+    def test_several_refused_settings_are_all_named(self):
+        with self.assertRaisesRegex(ValueError, "features: fm, sam$"):
+            described(fm=object(), sam=object())
+
+    def test_levels_are_left_out_without_stopping_the_export(self):
+        for settings in ({}, {"level_db": -6.0}, {"ear_levels_db": (-1.954, 1.954)}):
+            with self.subTest(settings=settings):
+                self.assertEqual(described(**settings), [(BOTH, DIRECT, 300, 300, None)])
 
 
 class TestExport(unittest.TestCase):

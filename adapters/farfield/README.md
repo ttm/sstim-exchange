@@ -29,14 +29,16 @@ For another session, substitute its YAML file and a new output path. Use a disti
 
 * Stack, center, explicit and mono carriers, binaural differences, gates, tremolo and noise bands. Signal ranges use Hz. Layer durations use seconds.
 * A gate or tremolo at zero depth contributes no modulation. For split tremolo, an unmodulated ear retains its direct tone. A gate with positive depth still applies to both ears.
-* Varying carriers, layer start times and envelope details such as depth, duty and edge time appear in labels. The export omits levels, harmonic partials, interactions between stacked carriers, fades, noise movement and filtering. It describes settings and cannot establish measured output.
-* The script rejects sessions containing spatial angle modulation (SAM), rotation or placement crossfeed. It also rejects a group with no fundamental voice. This prevents a partial export from silently dropping those features.
+* Varying carriers, layer start times and envelope details such as depth, duty and edge time appear in labels. The export omits levels (including gains set per ear), harmonic partials, interactions between stacked carriers, fades, noise movement and filtering. It describes settings and cannot establish measured output.
+* The script rejects sessions containing spatial angle modulation (SAM), rotation, placement crossfeed or carrier frequency modulation (`fm`, which Farfield added on 31 December 2026). It also rejects any other tone-group setting it does not know, so a setting Farfield adds later stops the export instead of being dropped silently. A group with no fundamental voice is rejected too.
 
 ## Check the result
 
 The [tests](test_export.py) read the RDF back by ear, mechanism, rate and carrier. They cover the [two edge cases raised in Farfield #7](https://github.com/txus/farfield/pull/7#issuecomment-8232182855), both directions of the split, active gates, glides, unsupported features and file handling.
 
-The 12 tests passed with Python 3.12, Farfield metadata modules at the revision above, PyYAML 6.0.5 and sstim 0.5.1. Of 19 bundled presets, 12 exported. Three used SAM and four used rotation and placement. The combined graph for the 12 exports passed SSTIM Full 0.22.0 validation. No renderer or playback was involved.
+`python test_export.py TestSettings` checks the refusals and needs no Farfield checkout.
+
+The 12 tests in `TestExport` passed on 30 December 2026, with the exporter of that date, Python 3.12, Farfield metadata modules at the revision above, PyYAML 6.0.5 and sstim 0.5.1. Of 19 bundled presets, 12 exported. Three used SAM and four used rotation and placement. The combined graph for the 12 exports passed SSTIM Full 0.22.0 validation. No renderer or playback was involved.
 
 To repeat the preset check with a local checkout, run the following in the same environment. Validation may download the public SSTIM rules on first use.
 
